@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Once Upon a Sustainable World</title>
+
+    <link rel="stylesheet" href="SAS.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* NAVBAR */
+        .navbar {
+            background-color: rgba(245, 230, 250, 0.95);
+            padding: 8px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1450px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            width: 100%;
+            gap: 20px;
+            padding: 0;
+            margin: 0;
+            align-items: center;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            height: auto;
+        }
+
+        .nav-menu > li {
+            position: relative;
+            flex: 1;
+            text-align: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .nav-menu img.menu-img {
+            height: 80px !important;
+            width: auto !important;
+            max-width: 100% !important;
+            display: inline-block;
+            object-fit: contain;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-menu img.menu-img:hover {
+            transform: scale(1.04);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            list-style: none;
+            padding: 10px 0;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            min-width: 190px;
+            z-index: 100;
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu li a {
+            padding: 10px 15px;
+            display: block;
+            color: #4A3b5C;
+            text-decoration: none;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #f3e5f5;
+            color: #80669e;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* GAMBAR PENJELASAN */
+        .explanation-images {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 22px 0;
+            align-items: center;
+        }
+
+        .explanation-images img {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 15px;
+            background-color: #f3eaf7;
+            border: 2px dashed #c7afd8;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .image-caption {
+            text-align: center;
+            font-size: 12px;
+            color: #80669e;
+            margin-top: -8px;
+            margin-bottom: 15px;
+        }
+
+        .explanation-subtitle {
+            margin-top: 25px;
+        }
+
+        /* BAGIAN MATERI TAMBAHAN */
+        .extra-material {
+            margin: 35px auto;
+            padding: 30px;
+            max-width: 1100px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 5px 20px rgba(91, 65, 112, 0.09);
+        }
+
+        .extra-material h3 {
+            color: #72558e;
+            margin-bottom: 15px;
+        }
+
+        .extra-material h4 {
+            color: #80669e;
+            margin-top: 22px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #e4d5ec;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .comparison-table th {
+            background: #eadcf2;
+            color: #59436d;
+        }
+
+        .comparison-table td {
+            background: #fff;
+        }
+
+        /* ANALISIS SDG 13 */
+        .sdg13-analysis {
+            margin-top: 35px;
+        }
+
+        /* POSTER DAN VIDEO */
+        .media-project {
+            margin: 35px auto;
+            padding: 30px;
+            max-width: 1100px;
+            text-align: center;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 20px rgba(91, 65, 112, 0.09);
+        }
+
+        .media-project h3 {
+            color: #72558e;
+            margin-bottom: 10px;
+        }
+
+        .media-project p {
+            margin-bottom: 20px;
+        }
+
+        .project-poster {
+            display: block;
+            width: 100%;
+            max-width: 650px;
+            max-height: 850px;
+            object-fit: contain;
+            margin: 20px auto;
+            border-radius: 15px;
+            background: #f3eaf7;
+            border: 2px dashed #c7afd8;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .project-video {
+            display: block;
+            width: 100%;
+            max-width: 850px;
+            margin: 20px auto;
+            border-radius: 15px;
+            background: #241b2d;
+        }
+
+        /* KARTU SDG YANG DIKUNCI */
+        .interactive-sdg {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .interactive-sdg::after {
+            content: "🔒 Klik untuk membuka";
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.94);
+            color: #72558e;
+            font-size: 11px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .interactive-sdg.unlocked::after {
+            content: "✨ Terbuka";
+            background: #f2e5fa;
+        }
+
+        .interactive-sdg:focus-visible {
+            outline: 3px solid #a77ac7;
+            outline-offset: 4px;
+        }
+
+        /* MODAL PASSWORD */
+        .password-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(36, 25, 48, 0.65);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .password-modal.show {
+            display: flex;
+        }
+
+        .password-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            background: #fff;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .password-box h2 {
+            color: #72558e;
+            margin-bottom: 10px;
+        }
+
+        .password-box p {
+            color: #6d6175;
+            font-size: 14px;
+        }
+
+        .password-box input {
+            width: 100%;
+            padding: 13px;
+            margin: 15px 0 10px;
+            border: 1px solid #cdb8dc;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .password-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .password-actions button {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .password-submit {
+            background: #a77ac7;
+            color: white;
+        }
+
+        .password-close {
+            background: #eee5f3;
+            color: #59436d;
+        }
+
+        .password-error {
+            color: #c04462 !important;
+            min-height: 20px;
+            font-size: 12px !important;
+        }
+
+        .password-hint {
+            display: inline-block;
+            margin-top: 12px;
+            color: #80669e;
+            font-size: 12px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        @media (max-width: 700px) {
+            .nav-menu {
+                gap: 5px;
+            }
+
+            .nav-menu img.menu-img {
+                height: 48px !important;
+            }
+
+            .dropdown-menu {
+                min-width: 150px;
+            }
+
+            .dropdown-menu li a {
+                font-size: 11px;
+                padding: 8px;
+            }
+
+            .extra-material,
+            .media-project {
+                padding: 20px;
+            }
+
+            .comparison-table {
+                font-size: 12px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="snowflakes" aria-hidden="true"></div>
+
+    <!-- BANNER -->
+    <header class="banner" id="beranda">
+        <img src="IL BANNER (1).png" alt="Once Upon a Sustainable World">
+    </header>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+
+                <li class="dropdown">
+                    <a href="#beranda" class="nav-link">
+                        <img src="navbar-removebg-preview.png" alt="Beranda" class="menu-img">
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#beranda">🏰 Pengertian SDGs</a></li>
+                        <li><a href="#keterkaitan-kerjasama">🌱 Bentuk Kerja Sama</a></li>
+                        <li><a href="#sdgs">🌸 17 Tujuan SDGs</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#sdgs-pilihanku" class="nav-link">
+                        <img src="navbar__1_-removebg-preview.png" alt="Analisis" class="menu-img">
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#sdg13">🌍 SDG 13</a></li>
+                        <li><a href="#permasalahan-sdg13">🌦️ Permasalahan SDG 13</a></li>
+                        <li><a href="#pembangunan">⭐ Pembangunan Berkelanjutan</a></li>
+                        <li><a href="#poster-video">⭐ Poster dan video</a></li>
+                        
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#sdg12" class="nav-link">
+                        <img src="navbar4__5_-removebg-preview.png" alt="SDGS 12" class="menu-img">
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#sdg12">🌱 Pengertian SDG 12</a></li>
+                        <li><a href="#permasalahan">🌍 Permasalahan SDG 12</a></li>
+                        <li><a href="#pancasila">🌸 Hubungan Pancasila</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#keterkaitan-kerjasama" class="nav-link">
+                        <img src="navbar4__8_-removebg-preview.png" alt="Kerja Sama" class="menu-img">
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#bilateral">🌱 Bilateral</a></li>
+                        <li><a href="#regional">🌍 Regional</a></li>
+                        <li><a href="#multilateral">🌸 Multilateral</a></li>
+                        <li><a href="#internasional">🌏 Internasional</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#solusi" class="nav-link">
+                        <img src="navbar4__1_-removebg-preview.png" alt="Solution" class="menu-img">
+                    </a>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#tentang" class="nav-link">
+                        <img src="navbar4__2_-removebg-preview.png" alt="About us" class="menu-img">
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#tentang">🌱 About me </a></li>
+                        <li><a href="#pustaka">🌸 My IL Group</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#pustaka" class="nav-link">
+                        <img src="navbar4__4_-removebg-preview.png" alt="Source" class="menu-img">
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- 1. BERANDA -->
+        <section class="home">
+
+            <div class="home-photo">
+                <img src="bangunan.jpg" alt="Ilustrasi pembangunan berkelanjutan">
+                <img src="bumi 1.jpg" alt="Ilustrasi lingkungan dan bumi">
+            </div>
+
+            <div class="home-content">
+                <p class="small-title">✦ WELCOME TO OUR MAGICAL WORLD ✦</p>
+
+                <h1 class="home-heading">
+                    <span class="heading-label">Mengenal SDGs</span>
+                    <span class="heading-highlight">For a Brighter Tomorrow</span>
+                </h1>
+
+                <div class="home-description">
+
+                    <p style="text-indent: 30px;">
+                        Bumi merupakan rumah bagi seluruh makhluk hidup.
+                        Setiap manusia membutuhkan lingkungan yang sehat,
+                        kehidupan yang sejahtera, serta kesempatan yang sama
+                        untuk berkembang. Namun, hingga saat ini dunia masih
+                        menghadapi berbagai tantangan, seperti kemiskinan,
+                        kelaparan, kesenjangan sosial, pencemaran lingkungan,
+                        dan perubahan iklim.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Untuk menghadapi berbagai tantangan tersebut,
+                        Perserikatan Bangsa-Bangsa (PBB) menetapkan
+                        Sustainable Development Goals (SDGs) atau
+                        Tujuan Pembangunan Berkelanjutan pada tahun 2015.
+                        SDGs merupakan bagian dari Agenda 2030 yang berisi
+                        17 tujuan dan 169 target untuk menciptakan kehidupan
+                        yang lebih baik bagi seluruh masyarakat.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        SDGs mencakup tiga aspek penting pembangunan
+                        berkelanjutan, yaitu sosial, ekonomi, dan lingkungan.
+                        Ketiganya saling berkaitan sehingga pembangunan
+                        tidak hanya berfokus pada kemajuan ekonomi, tetapi
+                        juga memperhatikan kesejahteraan manusia,
+                        pemerataan kesempatan, dan kelestarian bumi.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Prinsip utama SDGs adalah tidak meninggalkan siapa
+                        pun atau leave no one behind. Artinya, pembangunan
+                        harus memberikan kesempatan dan manfaat bagi semua
+                        orang, termasuk kelompok masyarakat yang rentan
+                        dan membutuhkan perhatian lebih.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Pencapaian SDGs membutuhkan keterlibatan semua pihak,
+                        mulai dari pemerintah, organisasi internasional,
+                        dunia usaha, hingga masyarakat. Dengan kerja sama
+                        dan tindakan nyata, setiap orang dapat ikut
+                        berkontribusi dalam mewujudkan masa depan yang
+                        lebih adil, aman, dan berkelanjutan.
+                    </p>
+                </div>
+
+                <a href="#sdgs" class="explore-button">
+                    Explore the 17 Goals ✨
+                </a>
+            </div>
+
+            <span aria-hidden="true" class="home-decoration home-star">✧</span>
+            <span aria-hidden="true" class="home-decoration home-crown">♕</span>
+        </section>
+
+        <!-- 2. 17 TUJUAN SDGs -->
+        <section class="section sdgs-overview" id="sdgs">
+
+            <div class="section-title">
+                <p class="subtitle">17 GOALS, ONE BETTER WORLD</p>
+                <h2>17 Tujuan <span>SDGs</span></h2>
+                <p style="text-indent: 30px;">
+                    Ketujuh belas tujuan SDGs menjadi pedoman bersama
+                    untuk mengatasi permasalahan dunia dan membangun
+                    masa depan yang lebih berkelanjutan.
+                    Klik setiap kartu dan masukkan password untuk membukanya.
+                </p>
+            </div>
+
+            
+            
+
+            <div class="sdgs-grid" id="sdgsGrid">
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 1.webp" alt="Logo SDG 1" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">01</div>
+                        <h3>1. Tanpa Kemiskinan</h3>
+                        <p>Mengakhiri kemiskinan dalam segala bentuk di seluruh dunia serta meningkatkan akses masyarakat terhadap kebutuhan dasar, pekerjaan, dan perlindungan sosial.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 2.png" alt="Logo SDG 2" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">02</div>
+                        <h3>2. Tanpa Kelaparan</h3>
+                        <p>Mengakhiri kelaparan, meningkatkan ketahanan pangan, memperbaiki gizi, serta mendukung pertanian yang produktif dan berkelanjutan.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 3.png" alt="Logo SDG 3" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">03</div>
+                        <h3>3. Kehidupan Sehat dan Sejahtera</h3>
+                        <p>Menjamin kehidupan yang sehat dan meningkatkan kesejahteraan bagi semua orang pada setiap tahap kehidupan, termasuk akses terhadap layanan kesehatan.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 4.png" alt="Logo SDG 4" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">04</div>
+                        <h3>4. Pendidikan Berkualitas</h3>
+                        <p>Memastikan pendidikan yang inklusif, adil, dan berkualitas serta memberikan kesempatan belajar sepanjang hayat bagi semua orang.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 5.png" alt="Logo SDG 5" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">05</div>
+                        <h3>5. Kesetaraan Gender</h3>
+                        <p>Mewujudkan kesetaraan gender serta memberdayakan perempuan dan anak perempuan agar memperoleh hak dan kesempatan yang setara.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs6.png" alt="Logo SDG 6" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">06</div>
+                        <h3>6. Air Bersih dan Sanitasi Layak</h3>
+                        <p>Menjamin ketersediaan air bersih dan sanitasi yang layak serta pengelolaan sumber daya air secara berkelanjutan.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 7.png" alt="Logo SDG 7" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">07</div>
+                        <h3>7. Energi Bersih dan Terjangkau</h3>
+                        <p>Menjamin akses terhadap energi yang terjangkau, andal, berkelanjutan, dan modern bagi semua orang.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 8.png" alt="Logo SDG 8" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">08</div>
+                        <h3>8. Pekerjaan Layak dan Pertumbuhan Ekonomi</h3>
+                        <p>Mendorong pertumbuhan ekonomi yang berkelanjutan, kesempatan kerja yang layak, produktivitas, dan perlindungan hak pekerja.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 9.png" alt="Logo SDG 9" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">09</div>
+                        <h3>9. Industri, Inovasi, dan Infrastruktur</h3>
+                        <p>Membangun infrastruktur yang tangguh, mendukung industri berkelanjutan, serta mengembangkan inovasi dan teknologi.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgd 10.jpeg" alt="Logo SDG 10" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">10</div>
+                        <h3>10. Berkurangnya Kesenjangan</h3>
+                        <p>Mengurangi kesenjangan di dalam dan antarnegara serta mendorong kesempatan yang adil bagi seluruh masyarakat.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 11.png" alt="Logo SDG 11" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">11</div>
+                        <h3>11. Kota dan Permukiman yang Berkelanjutan</h3>
+                        <p>Mewujudkan kota dan permukiman yang inklusif, aman, tangguh, dan berkelanjutan bagi seluruh penduduknya.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 12.png" alt="Logo SDG 12" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">12</div>
+                        <h3>12. Konsumsi dan Produksi yang Bertanggung Jawab</h3>
+                        <p>Mendorong penggunaan sumber daya secara bijak, mengurangi limbah, meningkatkan efisiensi, dan menerapkan pola konsumsi serta produksi yang berkelanjutan.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 13.png" alt="Logo SDG 13" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">13</div>
+                        <h3>13. Penanganan Perubahan Iklim</h3>
+                        <p>Mengambil tindakan nyata untuk menghadapi perubahan iklim, mengurangi dampaknya, dan meningkatkan kesiapan masyarakat dalam menghadapi risiko iklim.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 14.png" alt="Logo SDG 14" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">14</div>
+                        <h3>14. Ekosistem Lautan</h3>
+                        <p>Melindungi dan memanfaatkan sumber daya laut secara berkelanjutan serta menjaga kesehatan ekosistem laut.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 15.jpeg" alt="Logo SDG 15" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">15</div>
+                        <h3>15. Ekosistem Daratan</h3>
+                        <p>Melindungi ekosistem darat, mengelola hutan secara berkelanjutan, serta menjaga keanekaragaman hayati.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 16.png" alt="Logo SDG 16" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">16</div>
+                        <h3>16. Perdamaian, Keadilan, dan Kelembagaan yang Tangguh</h3>
+                        <p>Mendorong masyarakat yang damai dan inklusif, memberikan akses terhadap keadilan, serta membangun lembaga yang efektif dan bertanggung jawab.</p>
+                    </div>
+                </article>
+
+                <article class="sdgs-card interactive-sdg" role="button" tabindex="0" aria-expanded="false">
+                    <img class="sdgs-image" src="sdgs 17.png" alt="Logo SDG 17" loading="lazy">
+                    <div class="sdgs-info">
+                        <div class="sdgs-number">17</div>
+                        <h3>17. Kemitraan untuk Mencapai Tujuan</h3>
+                        <p>Memperkuat kerja sama global dan kemitraan antarnegara untuk mendukung tercapainya seluruh tujuan pembangunan berkelanjutan.</p>
+                    </div>
+                    const correctPassword = "Disney2026"; // Password untuk membuka SDGs                   
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 3. SDGs PILIHANKU -->
+        <section class="section" id="sdgs-pilihanku">
+
+            <div class="section-title">
+                <p class="subtitle">OUR FOCUS, OUR FUTURE</p>
+                <h2>SDGs <span>Pilihanku</span></h2>
+                <p style="text-indent: 30px;">
+                    Dari 17 tujuan pembangunan berkelanjutan, kami memilih
+                    SDG 12 sebagai fokus utama karena memiliki hubungan
+                    yang sangat dekat dengan kebiasaan sehari-hari,
+                    penggunaan barang, dan pengelolaan sampah. SDG 13
+                    juga memiliki keterkaitan dengan SDG 12, terutama
+                    dalam upaya menjaga lingkungan dan mengurangi dampak
+                    perubahan iklim.
+                </p>
+            </div>
+
+            <div class="sdgs-grid">
+
+                <!-- SDG 12 -->
+                <article class="sdgs-card" id="sdg12">
+                    <div class="sdgs-number">12</div>
+                    <h3>Konsumsi dan Produksi yang Bertanggung Jawab</h3>
+
+                    <p style="text-indent: 30px;">
+                        SDG 12 atau Responsible Consumption and Production
+                        bertujuan memastikan pola konsumsi dan produksi
+                        yang berkelanjutan. Tujuan ini mengajak masyarakat,
+                        perusahaan, dan pemerintah untuk menggunakan
+                        sumber daya alam secara bijaksana, mengurangi
+                        pemborosan, serta mengelola limbah dengan
+                        bertanggung jawab.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Saya memilih SDG 12 karena kebiasaan manusia dalam
+                        mengonsumsi dan memproduksi barang memiliki pengaruh
+                        besar terhadap kondisi lingkungan. Saat ini, masih
+                        banyak orang yang membeli barang secara berlebihan,
+                        menggunakan produk tanpa mempertimbangkan
+                        kebutuhannya, dan membuang barang yang sebenarnya
+                        masih bisa digunakan. Kebiasaan tersebut dapat
+                        menyebabkan penumpukan sampah serta pemborosan
+                        sumber daya alam.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        SDG 12 sangat dekat dengan kehidupan sehari-hari
+                        karena setiap orang melakukan kegiatan konsumsi,
+                        seperti membeli makanan, minuman, pakaian, dan
+                        berbagai kebutuhan lainnya. Oleh karena itu,
+                        penerapan SDG 12 dapat dimulai dengan membeli
+                        barang sesuai kebutuhan, menghabiskan makanan,
+                        mengurangi penggunaan plastik sekali pakai,
+                        serta menggunakan kembali barang yang masih layak.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="clothes.jpg" alt="Gambar tentang konsumsi dan produksi bertanggung jawab">
+                        <img src="hemat.jpg" alt="Gambar tentang penggunaan sumber daya secara bijak">
+                    </div>
+                    <p class="image-caption">Gambar: Contoh penerapan konsumsi dan produksi yang bertanggung jawab.</p>
+
+                    <h4 class="explanation-subtitle">Contoh Penerapan SDG 12</h4>
+
+                    <p style="text-indent: 30px;">
+                        Penerapan SDG 12 dapat dilakukan melalui kebiasaan
+                        sederhana, seperti menggunakan barang sesuai
+                        kebutuhan, membawa botol minum dan tas belanja
+                        sendiri, mengurangi penggunaan produk sekali pakai,
+                        serta memilah sampah berdasarkan jenisnya.
+                        Barang yang masih layak digunakan juga dapat
+                        disumbangkan, dijual kembali, diperbaiki, atau
+                        diolah menjadi produk baru yang memiliki nilai guna.
+                    </p>
+                </article>
+
+                <!-- SDG 13 -->
+                <article class="sdgs-card" id="sdg13">
+                    <div class="sdgs-number">13</div>
+                    <h3>Penanganan Perubahan Iklim</h3>
+
+                    <p style="text-indent: 30px;">
+                        SDG 13 mengajak seluruh negara dan masyarakat
+                        untuk mengambil tindakan dalam menghadapi
+                        perubahan iklim dan dampaknya. Perubahan iklim
+                        berkaitan dengan peningkatan suhu bumi serta
+                        perubahan pola cuaca dalam jangka panjang.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Upaya yang dapat dilakukan meliputi pengurangan
+                        emisi gas rumah kaca, penghematan energi,
+                        penggunaan energi yang lebih bersih, pelestarian
+                        hutan, edukasi lingkungan, serta peningkatan
+                        kesiapan masyarakat dalam menghadapi bencana
+                        yang berkaitan dengan iklim.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        SDG 13 memiliki hubungan dengan SDG 12 karena
+                        pola konsumsi dan produksi yang tidak bertanggung
+                        jawab dapat meningkatkan jumlah sampah dan
+                        penggunaan sumber daya. Dengan mengurangi
+                        pemborosan dan menggunakan barang secara bijak,
+                        masyarakat dapat ikut menjaga lingkungan.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="iklim berubah.jpg" alt="Gambar tentang perubahan iklim">
+                        <img src="caranya.png" alt="Gambar tentang upaya menghadapi perubahan iklim">
+                    </div>
+                    <p class="image-caption">Gambar: Hubungan antara kebiasaan manusia dan kelestarian iklim.</p>
+
+                    <h4 class="explanation-subtitle">Contoh Penerapan SDG 13</h4>
+                    <p style="text-indent: 30px;">
+                        Contoh penerapan SDG 13 adalah menghemat listrik,
+                        menggunakan transportasi umum atau berjalan kaki
+                        untuk jarak dekat, menanam dan merawat pohon,
+                        mengurangi pembakaran sampah, serta meningkatkan
+                        pengetahuan mengenai perubahan iklim. Kebiasaan
+                        tersebut dapat membantu mengurangi dampak
+                        aktivitas manusia terhadap lingkungan.
+                    </p>
+                </article>
+
+            </div>
+
+            <!-- ANALISIS PERMASALAHAN SDG 12 -->
+            <div class="highlight-box" id="permasalahan">
+                <span class="highlight-icon">✧</span>
+                <div>
+                    <h3>Permasalahan SDG 12: Konsumsi Berlebihan dan Penumpukan Sampah</h3>
+
+                    <p style="text-indent: 30px;">
+                        Salah satu permasalahan yang ditemukan di
+                        lingkungan sekitar adalah kebiasaan membeli
+                        barang secara berlebihan tanpa benar-benar
+                        mempertimbangkan kebutuhan. Salah satu contohnya
+                        adalah membeli pakaian baru meskipun masih
+                        memiliki banyak pakaian yang layak digunakan.
+                        Akibatnya, banyak barang hanya disimpan,
+                        tidak digunakan kembali, atau akhirnya dibuang.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Selain itu, masih banyak sampah plastik dan
+                        sisa makanan yang dibuang begitu saja, baik
+                        di lingkungan sekolah maupun tempat umum.
+                        Kurangnya kesadaran masyarakat untuk memilah
+                        sampah juga menyebabkan barang yang sebenarnya
+                        masih dapat didaur ulang atau digunakan kembali
+                        bercampur dengan sampah lainnya.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="daily.png" alt="Gambar sampah plastik dan sampah sehari-hari">
+                        <img src="used.jpg" alt="Gambar pakaian yang tidak digunakan">
+                    </div>
+                    <p class="image-caption">Gambar: Contoh permasalahan sampah dan konsumsi berlebihan.</p>
+
+                    <h4>Penyebab Permasalahan</h4>
+                    <p style="text-indent: 30px;">
+                        Permasalahan ini dapat terjadi karena beberapa
+                        faktor, seperti kebiasaan mengikuti tren,
+                        keinginan untuk memiliki barang baru, pengaruh
+                        iklan dan media sosial, serta kurangnya kesadaran
+                        mengenai dampak konsumsi berlebihan terhadap
+                        lingkungan. Selain itu, sebagian masyarakat
+                        belum terbiasa memilah, mendaur ulang, atau
+                        memanfaatkan kembali barang yang sudah tidak
+                        digunakan.
+                    </p>
+
+                    <h4>Dampak yang Ditimbulkan</h4>
+                    <p style="text-indent: 30px;">
+                        Kebiasaan tersebut dapat menyebabkan meningkatnya
+                        jumlah sampah, pencemaran lingkungan, dan
+                        pemborosan sumber daya alam. Lingkungan menjadi
+                        pihak yang paling terdampak karena semakin banyak
+                        sampah yang harus dikelola. Masyarakat juga dapat
+                        merasakan dampaknya melalui lingkungan yang kotor
+                        dan berkurangnya kualitas lingkungan tempat tinggal.
+                        Dalam jangka panjang, penggunaan sumber daya alam
+                        secara berlebihan dapat mengganggu ketersediaannya
+                        bagi generasi mendatang.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="banjir.jpg" alt="Gambar dampak penumpukan sampah">
+                        <img src="turtle.jpg" alt="Gambar pencemaran lingkungan">
+                    </div>
+                    <p class="image-caption">Gambar: Dampak konsumsi berlebihan terhadap lingkungan.</p>
+
+                    <h4>Pihak yang Terlibat</h4>
+                    <p style="text-indent: 30px;">
+                        Permasalahan konsumsi dan produksi yang tidak
+                        bertanggung jawab melibatkan berbagai pihak.
+                        Individu memiliki tanggung jawab untuk mengurangi
+                        pemborosan dan menggunakan barang secara bijak.
+                        Keluarga dapat membiasakan anggotanya untuk
+                        memilah sampah dan menggunakan kembali barang
+                        yang masih layak.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Sekolah dapat memberikan edukasi mengenai
+                        pengelolaan sampah dan membiasakan kegiatan
+                        ramah lingkungan. Pemerintah berperan dalam
+                        membuat kebijakan serta menyediakan fasilitas
+                        pengelolaan sampah. Sementara itu, perusahaan
+                        dan produsen perlu menghasilkan produk dengan
+                        memperhatikan dampak lingkungan serta mengurangi
+                        limbah dari proses produksinya.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="menjaga.png" alt="Gambar masyarakat melakukan kegiatan menjaga lingkungan">
+                        <img src="pengelolahan.jpg" alt="Gambar kegiatan pengelolaan sampah">
+                    </div>
+                    <p class="image-caption">Gambar: Peran masyarakat dan berbagai pihak dalam mendukung SDG 12.</p>
+
+                    <h4>Mengapa Permasalahan Ini Perlu Mendapat Perhatian?</h4>
+                    <p style="text-indent: 30px;">
+                        Permasalahan ini perlu mendapat perhatian karena
+                        pola konsumsi dan produksi yang tidak bertanggung
+                        jawab dapat menimbulkan berbagai dampak negatif
+                        bagi lingkungan dan kehidupan masyarakat.
+                        Penumpukan sampah plastik dapat mencemari tanah
+                        dan perairan, sedangkan sisa makanan yang terbuang
+                        menunjukkan adanya pemborosan sumber daya yang
+                        digunakan selama proses produksi dan distribusi.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Jika permasalahan ini dibiarkan, kerusakan
+                        lingkungan akan semakin sulit dikendalikan
+                        dan dapat berdampak pada kehidupan generasi
+                        mendatang. Oleh karena itu, diperlukan kesadaran
+                        dan kerja sama dari seluruh masyarakat untuk
+                        mulai menerapkan pola konsumsi yang lebih bijak,
+                        mengurangi sampah, mendaur ulang barang, serta
+                        bertanggung jawab terhadap setiap barang yang
+                        digunakan.
+                    </p>
+
+                    <h4>Hubungan dengan SDG 12</h4>
+                    <p style="text-indent: 30px;">
+                        Permasalahan tersebut berhubungan langsung
+                        dengan SDG 12 karena tujuan ini mendorong
+                        pengurangan limbah, pemanfaatan sumber daya
+                        secara efisien, dan penerapan pola konsumsi
+                        serta produksi yang lebih bertanggung jawab.
+                        Dengan mengubah kebiasaan sehari-hari,
+                        setiap individu dapat ikut membantu mengurangi
+                        dampak negatif terhadap lingkungan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ANALISIS PERMASALAHAN SDG 13 -->
+            <div class="highlight-box sdg13-analysis" id="permasalahan-sdg13">
+                <span class="highlight-icon">✧</span>
+                <div>
+                    <h3>Permasalahan SDG 13: Perubahan Iklim dan Peningkatan Suhu Bumi</h3>
+
+                    <p style="text-indent: 30px;">
+                        Salah satu permasalahan lingkungan yang semakin
+                        dirasakan adalah perubahan iklim. Perubahan iklim
+                        merupakan perubahan pola suhu dan cuaca dalam
+                        jangka panjang. Salah satu tandanya adalah
+                        meningkatnya suhu rata-rata bumi yang dapat
+                        memengaruhi kehidupan manusia, hewan, tumbuhan,
+                        serta keseimbangan ekosistem.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Perubahan iklim dapat terlihat melalui cuaca
+                        yang semakin tidak menentu, meningkatnya suhu
+                        udara, perubahan pola hujan, serta meningkatnya
+                        risiko terjadinya cuaca ekstrem. Kondisi ini
+                        dapat memengaruhi kegiatan sehari-hari, seperti
+                        pertanian, ketersediaan air, kesehatan, dan
+                        aktivitas masyarakat.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="iklim berubah.jpg" alt="Ilustrasi perubahan iklim">
+                        <img src="caranya.png" alt="Ilustrasi tindakan menghadapi perubahan iklim">
+                    </div>
+                    <p class="image-caption">Gambar: Perubahan iklim dan upaya untuk menghadapinya.</p>
+
+                    <h4>Penyebab Permasalahan</h4>
+                    <p style="text-indent: 30px;">
+                        Perubahan iklim saat ini terutama dipengaruhi
+                        oleh meningkatnya jumlah gas rumah kaca di
+                        atmosfer akibat aktivitas manusia. Gas rumah
+                        kaca dapat berasal dari pembakaran bahan bakar
+                        fosil untuk menghasilkan listrik, menjalankan
+                        kendaraan, dan kegiatan industri. Penebangan
+                        hutan juga memperburuk keadaan karena jumlah
+                        pohon yang menyerap karbon dioksida menjadi
+                        semakin berkurang.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Selain itu, kegiatan pertanian, peternakan,
+                        penggunaan energi yang berlebihan, serta
+                        pengelolaan sampah yang kurang baik juga dapat
+                        menghasilkan gas rumah kaca. Jika emisi terus
+                        meningkat, panas akan semakin banyak terperangkap
+                        di atmosfer sehingga suhu bumi ikut meningkat.
+                    </p>
+
+                    <h4>Dampak yang Ditimbulkan</h4>
+                    <p style="text-indent: 30px;">
+                        Perubahan iklim dapat menyebabkan meningkatnya
+                        suhu udara, perubahan musim hujan dan kemarau,
+                        kekeringan, serta risiko banjir di beberapa
+                        wilayah. Perubahan tersebut dapat mengganggu
+                        kegiatan pertanian dan memengaruhi ketersediaan
+                        bahan pangan maupun air bersih.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                    
+                        Selain berdampak pada manusia, perubahan iklim
+                        juga mengancam hewan dan tumbuhan. Perubahan
+                        suhu dan kondisi habitat dapat membuat beberapa
+                        spesies kesulitan beradaptasi. Ekosistem laut
+                        juga dapat terdampak oleh peningkatan suhu laut
+                        dan perubahan kondisi perairan.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="banjir.jpg" alt="Ilustrasi banjir akibat kondisi cuaca ekstrem">
+                        <img src="turtle.jpg" alt="Ilustrasi dampak perubahan lingkungan terhadap satwa">
+                    </div>
+                    <p class="image-caption">Gambar: Beberapa dampak perubahan kondisi lingkungan terhadap kehidupan.</p>
+
+                    <h4>Pihak yang Terlibat</h4>
+                    <p style="text-indent: 30px;">
+                        Penanganan perubahan iklim membutuhkan peran
+                        pemerintah, masyarakat, perusahaan, sekolah,
+                        dan organisasi internasional. Pemerintah
+                        bertanggung jawab membuat kebijakan untuk
+                        mengurangi emisi dan melindungi lingkungan.
+                        Perusahaan dapat menggunakan energi secara
+                        lebih efisien dan mengembangkan proses produksi
+                        yang menghasilkan lebih sedikit emisi.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Masyarakat dapat ikut berperan dengan menghemat
+                        listrik, mengurangi penggunaan kendaraan pribadi
+                        jika memungkinkan, menjaga pohon, serta
+                        mengurangi pemborosan. Sekolah juga dapat
+                        memberikan edukasi mengenai perubahan iklim
+                        agar siswa memahami penyebab, dampak, dan
+                        tindakan yang dapat dilakukan.
+                    </p>
+
+                    <h4>Mengapa Permasalahan Ini Perlu Mendapat Perhatian?</h4>
+                    <p style="text-indent: 30px;">
+                        Perubahan iklim perlu mendapat perhatian karena
+                        dampaknya tidak hanya dirasakan saat ini, tetapi
+                        juga dapat memengaruhi kehidupan generasi
+                        mendatang. Jika tidak ditangani, risiko bencana
+                        yang berkaitan dengan cuaca, gangguan terhadap
+                        produksi pangan, dan kerusakan ekosistem dapat
+                        semakin meningkat.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Oleh karena itu, setiap pihak perlu mengambil
+                        tindakan sesuai dengan perannya. Upaya
+                        mengurangi emisi gas rumah kaca dan meningkatkan
+                        kesiapan menghadapi dampak perubahan iklim
+                        merupakan langkah penting untuk melindungi
+                        kehidupan manusia dan lingkungan.
+                    </p>
+
+                    <h4>Hubungan dengan SDG 13</h4>
+                    <p style="text-indent: 30px;">
+                        Permasalahan ini berhubungan langsung dengan
+                        SDG 13 karena tujuan tersebut mendorong tindakan
+                        nyata untuk menghadapi perubahan iklim dan
+                        dampaknya. Upaya seperti mengurangi emisi,
+                        menghemat energi, menjaga hutan, meningkatkan
+                        edukasi, dan mempersiapkan masyarakat menghadapi
+                        risiko iklim merupakan bagian dari penerapan
+                        SDG 13.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PEMBANGUNAN BERKELANJUTAN DAN KONVENSIONAL -->
+            <section class="extra-material" id="pembangunan">
+                <div class="section-title">
+                    <p class="subtitle">BUILDING A BETTER TOMORROW</p>
+                    <h2>Pembangunan <span>Berkelanjutan</span></h2>
+                    <p style="text-indent: 30px;">
+                        Pembangunan dapat dilakukan dengan berbagai cara.
+                        Namun, cara pembangunan yang dipilih perlu
+                        mempertimbangkan dampaknya terhadap manusia,
+                        lingkungan, dan kehidupan generasi mendatang.
+                    </p>
+                </div>
+
+                <h3>Apa Itu Pembangunan Berkelanjutan?</h3>
+                <p style="text-indent: 30px;">
+                    Pembangunan berkelanjutan adalah proses pembangunan
+                    yang bertujuan memenuhi kebutuhan manusia saat ini
+                    tanpa mengurangi kemampuan generasi mendatang untuk
+                    memenuhi kebutuhan mereka sendiri. Artinya,
+                    pembangunan tidak hanya mengejar kemajuan ekonomi,
+                    tetapi juga memperhatikan kesejahteraan masyarakat
+                    dan kelestarian lingkungan.
+                </p>
+
+                <p style="text-indent: 30px;">
+                    Pembangunan berkelanjutan memperhatikan tiga aspek
+                    utama, yaitu sosial, ekonomi, dan lingkungan.
+                    Ketiga aspek tersebut perlu berjalan seimbang agar
+                    hasil pembangunan dapat dirasakan dalam jangka
+                    panjang dan tidak menimbulkan kerugian bagi pihak lain.
+                </p>
+
+                <div class="explanation-images">
+                    <img src="bangunan.jpg" alt="Ilustrasi pembangunan">
+                    <img src="bumi 1.jpg" alt="Ilustrasi bumi dan lingkungan">
+                </div>
+                <p class="image-caption">Gambar: Pembangunan yang memperhatikan kesejahteraan manusia dan kelestarian lingkungan.</p>
+
+                <h4>Tiga Aspek Pembangunan Berkelanjutan</h4>
+                <p>
+                    <strong>1. Aspek sosial:</strong> pembangunan harus
+                    meningkatkan kualitas hidup masyarakat, menyediakan
+                    pendidikan dan layanan kesehatan, mengurangi
+                    kesenjangan, serta memberikan kesempatan yang adil
+                    bagi semua orang.
+                </p>
+                <p>
+                    <strong>2. Aspek ekonomi:</strong> pembangunan perlu
+                    menciptakan kegiatan ekonomi dan lapangan pekerjaan
+                    yang layak, meningkatkan kesejahteraan, serta
+                    menggunakan sumber daya secara efisien.
+                </p>
+                <p>
+                    <strong>3. Aspek lingkungan:</strong> pembangunan
+                    harus menjaga alam, mengurangi pencemaran, melindungi
+                    keanekaragaman hayati, dan menggunakan sumber daya
+                    alam dengan bijaksana.
+                </p>
+
+                <h3>Apa Itu Pembangunan Konvensional?</h3>
+                <p style="text-indent: 30px;">
+                    Pembangunan konvensional merupakan pendekatan
+                    pembangunan yang umumnya lebih mengutamakan
+                    pertumbuhan ekonomi dan pembangunan fisik dalam
+                    waktu yang relatif cepat. Pendekatan ini dapat
+                    memberikan manfaat, seperti pembangunan jalan,
+                    gedung, kawasan industri, dan fasilitas umum.
+                </p>
+
+                <p style="text-indent: 30px;">
+                    Namun, apabila tidak disertai perencanaan dan
+                    pengelolaan lingkungan yang baik, pembangunan
+                    konvensional dapat menimbulkan masalah, seperti
+                    pencemaran, penggunaan sumber daya alam secara
+                    berlebihan, kerusakan habitat, dan meningkatnya
+                    jumlah limbah.
+                </p>
+
+                <h3>Pengukuran Keberhasilan Pembangunan</h3>
+
+
+<p style="text-indent: 30px;">
+    Keberhasilan pembangunan konvensional umumnya diukur melalui
+    indikator ekonomi, seperti pertumbuhan Produk Domestik Bruto (PDB),
+    peningkatan pendapatan per kapita, tingkat investasi, serta
+    perkembangan industri dan infrastruktur. Indikator-indikator
+    tersebut digunakan untuk melihat kemajuan ekonomi dan peningkatan
+    produksi suatu negara.
+</p>
+
+<p style="text-indent: 30px;">
+    Namun, pengukuran yang hanya berfokus pada aspek ekonomi belum
+    sepenuhnya menggambarkan kesejahteraan masyarakat. Oleh karena itu,
+    pembangunan juga perlu memperhatikan pemerataan pendapatan,
+    kualitas hidup, pendidikan, kesehatan, dan kelestarian lingkungan.
+</p>
+
+                <h3>Perbedaan Pembangunan Berkelanjutan dan Konvensional</h3>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Aspek</th>
+                            <th>Pembangunan Berkelanjutan</th>
+                            <th>Pembangunan Konvensional</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tujuan</td>
+                            <td>Menyeimbangkan kemajuan ekonomi, kesejahteraan sosial, dan kelestarian lingkungan.</td>
+                            <td>Umumnya lebih berfokus pada pertumbuhan ekonomi dan pembangunan fisik.</td>
+                        </tr>
+                        <tr>
+                            <td>Lingkungan</td>
+                            <td>Memperhatikan dampak lingkungan dan berusaha mengurangi pencemaran.</td>
+                            <td>Dapat menimbulkan kerusakan lingkungan jika aspek lingkungan kurang diperhatikan.</td>
+                        </tr>
+                        <tr>
+                            <td>Sumber daya</td>
+                            <td>Menggunakan sumber daya secara efisien dan mempertimbangkan ketersediaannya pada masa depan.</td>
+                            <td>Dapat lebih menekankan pemanfaatan sumber daya untuk memenuhi kebutuhan pembangunan saat ini.</td>
+                        </tr>
+                        <tr>
+                            <td>Jangka waktu</td>
+                            <td>Memikirkan manfaat pembangunan dalam jangka panjang.</td>
+                            <td>Sering kali lebih menekankan hasil pembangunan dalam waktu dekat.</td>
+                        </tr>
+                        <tr>
+                            <td>Generasi mendatang</td>
+                            <td>Mempertimbangkan hak generasi mendatang untuk memperoleh lingkungan dan sumber daya yang layak.</td>
+                            <td>Jika tidak direncanakan dengan baik, dapat mengurangi ketersediaan sumber daya bagi generasi berikutnya.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Contoh dalam Kehidupan Sehari-hari</h3>
+                <p style="text-indent: 30px;">
+                    Contoh pembangunan berkelanjutan adalah penggunaan
+                    energi terbarukan, pembangunan transportasi umum,
+                    pengelolaan sampah melalui daur ulang, pembangunan
+                    gedung hemat energi, dan perlindungan kawasan hutan.
+                    Kegiatan tersebut berusaha memenuhi kebutuhan
+                    masyarakat sambil mengurangi dampak negatif terhadap
+                    lingkungan.
+                </p>
+
+                <p style="text-indent: 30px;">
+                    Sementara itu, pembangunan yang hanya mengejar
+                    pertumbuhan ekonomi tanpa memperhatikan lingkungan
+                    dapat terlihat dari pembangunan kawasan industri
+                    yang tidak mengelola limbah dengan baik atau
+                    pembangunan yang mengurangi ruang hijau tanpa
+                    perencanaan yang tepat.
+                </p>
+
+                <h3>Hubungan dengan SDG 12 dan SDG 13</h3>
+                <p style="text-indent: 30px;">
+                    SDG 12 mendukung pembangunan berkelanjutan melalui
+                    penggunaan sumber daya secara bijak, pengurangan
+                    limbah, dan penerapan pola konsumsi serta produksi
+                    yang bertanggung jawab. Dengan demikian, kebutuhan
+                    manusia dapat dipenuhi tanpa menghasilkan
+                    pemborosan yang berlebihan.
+                </p>
+
+                <p style="text-indent: 30px;">
+                    SDG 13 juga memiliki peran penting karena mendorong
+                    tindakan untuk mengurangi penyebab perubahan iklim
+                    dan menghadapi dampaknya. Pembangunan yang
+                    memperhatikan penggunaan energi, pengurangan emisi,
+                    serta perlindungan lingkungan dapat membantu
+                    menciptakan masa depan yang lebih aman dan
+                    berkelanjutan.
+                </p>
+
+                <p style="text-indent: 30px;">
+                    Oleh karena itu, pembangunan berkelanjutan menjadi
+                    pendekatan yang penting untuk mencapai tujuan SDGs.
+                    Kemajuan suatu negara seharusnya tidak hanya diukur
+                    dari banyaknya bangunan atau besarnya pertumbuhan
+                    ekonomi, tetapi juga dari kualitas hidup masyarakat
+                    dan kemampuan negara tersebut menjaga lingkungan.
+                </p>
+            </section>
+
+            <!-- POSTER DAN VIDEO IPS -->
+            <section class="media-project" id="poster-video">
+                <p class="subtitle">OUR IPS PROJECT</p>
+                <h2>Poster dan <span>Video Pembelajaran</span></h2>
+                <p>
+                    Bagian ini berisi hasil karya kelompok kami dalam
+                    mempelajari pembangunan berkelanjutan, SDG 12,
+                    dan SDG 13.
+                </p>
+
+                <h3>✦ Poster Proyek IPS ✦</h3>
+                <p>
+                    Poster yang menggambarkan pesan dan ajakan untuk
+                    menerapkan pembangunan berkelanjutan dalam
+                    kehidupan sehari-hari.
+                </p>
+
+                <img class="project-poster"
+                     src="Kelompok 1 IL - 9.3 - SDGs 13.png"
+                     alt="Poster proyek IPS tentang pembangunan berkelanjutan">
+
+                <p class="image-caption">Poster proyek IPS kelompok kami.</p>
+
+                <h3>✦ Video Proyek IPS ✦</h3>
+                <p>
+                    Video berikut berisi penjelasan dan hasil proyek
+                    kelompok kami mengenai pembangunan berkelanjutan.
+                </p>
+
+                <video class="project-video" controls preload="metadata">
+                    <source src="WhatsApp Video 2026-11-19 at 16.00.11.mp4" type="video/mp4">
+                    Browser kamu tidak mendukung pemutaran video.
+                </video>
+
+                <p class="image-caption">Video proyek IPS kelompok kami.</p>
+            </section>
+
+            <!-- KERJA SAMA ANTARNEGARA -->
+            <div class="section-title inner-title" id="keterkaitan-kerjasama">
+                <p class="subtitle">WORKING TOGETHER FOR CHANGE</p>
+                <h2>SDGs dan <span>Kerja Sama Antarnegara</span></h2>
+
+                <p style="text-indent: 30px;">
+                    Permasalahan konsumsi berlebihan, sampah plastik,
+                    dan limbah tidak hanya terjadi di satu negara,
+                    tetapi juga menjadi tantangan di berbagai belahan
+                    dunia. Proses produksi, perdagangan, penggunaan
+                    barang, hingga pembuangan limbah dapat melibatkan
+                    banyak negara. Oleh karena itu, permasalahan
+                    tersebut tidak dapat diselesaikan oleh satu negara
+                    saja dan membutuhkan kerja sama antarnegara.
+                </p>
+
+                <p style="text-indent: 30px;">
+                    Setiap negara memiliki kondisi ekonomi, teknologi,
+                    fasilitas, dan sumber daya yang berbeda. Melalui
+                    kerja sama, negara-negara dapat saling berbagi
+                    pengetahuan, teknologi, pengalaman, serta cara
+                    pengelolaan sampah yang lebih baik. Kerja sama
+                    tersebut dapat membantu mengurangi pencemaran,
+                    meningkatkan daur ulang, dan mendukung penerapan
+                    ekonomi sirkular.
+                </p>
+
+                <div class="explanation-images">
+                    <img src="aussie.jpg" alt="Gambar kerja sama antarnegara">
+                    <img src="kerja lingkungan.jpg" alt="Gambar kerja sama pengelolaan lingkungan">
+                </div>
+                <p class="image-caption">Gambar: Kerja sama berbagai negara dalam mengatasi permasalahan lingkungan.</p>
+            </div>
+
+            <div class="cooperation-container">
+
+                <!-- BILATERAL -->
+                <article class="cooperation-card" id="bilateral">
+                    <div class="cooperation-number">01</div>
+                    <h3>Kerja Sama Bilateral</h3>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama bilateral merupakan hubungan kerja
+                        sama yang dilakukan oleh dua negara untuk
+                        mencapai kepentingan dan tujuan bersama.
+                        Dalam mendukung SDG 12, kerja sama ini dapat
+                        dilakukan melalui pertukaran teknologi,
+                        pengetahuan, dan pengalaman dalam pengelolaan
+                        sampah serta pemanfaatan sumber daya secara
+                        lebih efisien.
+                    </p>
+
+                    <h4>Contoh: Indonesia dan Jepang</h4>
+
+                    <p style="text-indent: 30px;">
+                        Indonesia bekerja sama dengan Jepang melalui
+                        Memorandum of Cooperation on Environmental
+                        Cooperation atau Nota Kesepahaman tentang
+                        Kerja Sama Lingkungan. Kerja sama ini melibatkan
+                        Kementerian Lingkungan Hidup dan Kehutanan
+                        Indonesia serta Kementerian Lingkungan Hidup
+                        Jepang.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Kesepakatan kerja sama tersebut ditandatangani
+                        pada Agustus 2022 di Bali. Bidang kerja samanya
+                        mencakup pengelolaan sampah, limbah berbahaya,
+                        pencemaran laut akibat sampah plastik,
+                        perubahan iklim, dan pelestarian lingkungan.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama ini kemudian ditindaklanjuti melalui
+                        berbagai pembahasan dan kegiatan. Pada 2 April
+                        2024, kedua negara menandatangani kesepakatan
+                        pelaksanaan studi kelayakan fasilitas pengolahan
+                        sampah berskala besar di wilayah Bekarpur,
+                        Jawa Barat.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="japan.jpg" alt="Gambar kerja sama Indonesia dan Jepang">
+                        <img src="teknologi.webp" alt="Gambar teknologi pengolahan sampah">
+                    </div>
+                    <p class="image-caption">Gambar: Kerja sama lingkungan antara Indonesia dan Jepang.</p>
+
+                    <h4>Peran dan Manfaat bagi Indonesia</h4>
+
+                    <p style="text-indent: 30px;">
+                        Melalui kerja sama ini, Indonesia dapat
+                        bertukar pengetahuan dengan Jepang mengenai
+                        kebijakan dan kegiatan pengelolaan sampah.
+                        Indonesia juga dapat menyampaikan kebutuhan
+                        serta kondisi pengelolaan sampah di dalam
+                        negeri agar kerja sama dapat disesuaikan
+                        dengan permasalahan yang dihadapi.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama ini memberikan manfaat berupa
+                        pertukaran pengetahuan, pengembangan teknologi,
+                        dan pembahasan mengenai sistem pengelolaan
+                        sampah yang lebih baik. Kerja sama tersebut
+                        mendukung SDG 12 karena mendorong pengelolaan
+                        sampah yang bertanggung jawab, pemanfaatan
+                        teknologi pengolahan sampah, dan pengurangan
+                        pencemaran lingkungan.
+                    </p>
+                </article>
+
+                <!-- REGIONAL -->
+                <article class="cooperation-card" id="regional">
+                    <div class="cooperation-number">02</div>
+                    <h3>Kerja Sama Regional</h3>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama regional merupakan kerja sama yang
+                        melibatkan beberapa negara dalam satu kawasan
+                        geografis. Negara-negara tersebut bekerja sama
+                        untuk menyelesaikan permasalahan bersama dan
+                        meningkatkan kesejahteraan kawasan.
+                    </p>
+
+                    <h4>Contoh: ASEAN Regional Action Plan for Combating Marine Debris 2021–2025</h4>
+
+                    <p style="text-indent: 30px;">
+                        Indonesia bersama negara-negara ASEAN mendukung
+                        ASEAN Regional Action Plan for Combating Marine
+                        Debris 2021–2025, yaitu rencana aksi bersama
+                        untuk mengatasi sampah laut, terutama sampah
+                        plastik. Rencana aksi ini diluncurkan pada
+                        28 Mei 2021 dan dirancang untuk dilaksanakan
+                        selama lima tahun, yaitu 2021–2025.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama ini melibatkan negara-negara anggota
+                        ASEAN, termasuk Indonesia, Malaysia, Singapura,
+                        Thailand, Filipina, Brunei Darussalam, Vietnam,
+                        Laos, Myanmar, dan Kamboja pada saat rencana
+                        aksi tersebut disusun.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="kerjaa sama.jpg" alt="Gambar kerja sama ASEAN">
+                        <img src="ocean.jpg" alt="Gambar sampah plastik di laut">
+                    </div>
+                    <p class="image-caption">Gambar: Kerja sama ASEAN dalam mengatasi sampah laut.</p>
+
+                    <h4>Peran dan Manfaat bagi Indonesia</h4>
+
+                    <p style="text-indent: 30px;">
+                        Sebagai salah satu negara anggota ASEAN,
+                        Indonesia ikut mendukung dan menjalankan
+                        upaya regional untuk mengurangi sampah plastik.
+                        Indonesia juga perlu menerapkan kebijakan
+                        pengelolaan sampah di dalam negeri agar
+                        sejalan dengan tujuan bersama negara-negara
+                        ASEAN.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Rencana aksi tersebut mencakup berbagai
+                        tindakan regional yang berfokus pada
+                        pengurangan sampah plastik, peningkatan
+                        pengumpulan sampah, pencegahan sampah masuk
+                        ke laut, serta pemanfaatan kembali sampah
+                        agar memiliki nilai guna.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama ini mendukung SDG 12 karena
+                        mendorong konsumsi plastik yang lebih
+                        bertanggung jawab, pengurangan sampah,
+                        peningkatan daur ulang, dan pemanfaatan
+                        kembali barang bekas. Kerja sama ini juga
+                        berkaitan dengan SDG 14 karena berupaya
+                        mengurangi pencemaran laut.
+                    </p>
+                </article>
+
+                <!-- MULTILATERAL -->
+                <article class="cooperation-card" id="multilateral">
+                    <div class="cooperation-number">03</div>
+                    <h3>Kerja Sama Multilateral</h3>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama multilateral merupakan kerja sama
+                        yang melibatkan banyak negara untuk menyelesaikan
+                        permasalahan bersama. Kerja sama ini tidak
+                        terbatas pada negara-negara dalam satu kawasan,
+                        tetapi dapat melibatkan negara dari berbagai
+                        belahan dunia.
+                    </p>
+
+                    <h4>Contoh: Basel Convention</h4>
+
+                    <p style="text-indent: 30px;">
+                        Salah satu contoh kerja sama multilateral
+                        yang mendukung SDG 12 adalah Basel Convention
+                        atau Konvensi Basel. Konvensi ini mengatur
+                        perpindahan lintas batas limbah berbahaya
+                        antarnegara serta pengelolaannya agar tidak
+                        membahayakan kesehatan manusia dan lingkungan.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Indonesia resmi menjadi negara pihak dalam
+                        Konvensi Basel sejak 20 September 1993.
+                        Indonesia mengesahkannya melalui Keputusan
+                        Presiden Nomor 61 Tahun 1993. Melalui
+                        keikutsertaan tersebut, Indonesia berkomitmen
+                        mengikuti ketentuan mengenai pengawasan
+                        perpindahan limbah berbahaya dan pengelolaannya.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="basel.jpeg" alt="Gambar Konvensi Basel">
+                        <img src="limbah.jpg" alt="Gambar pengelolaan limbah berbahaya">
+                    </div>
+                    <p class="image-caption">Gambar: Pengawasan dan pengelolaan limbah berbahaya antarnegara.</p>
+
+                    <h4>Peran dan Manfaat bagi Indonesia</h4>
+
+                    <p style="text-indent: 30px;">
+                        Indonesia memiliki tanggung jawab untuk
+                        mengawasi perpindahan limbah berbahaya yang
+                        melintasi wilayahnya serta memastikan limbah
+                        dikelola dengan memperhatikan keselamatan
+                        manusia dan lingkungan.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Konvensi Basel menyediakan aturan internasional
+                        untuk mengawasi perpindahan limbah berbahaya
+                        antarnegara. Dengan adanya aturan tersebut,
+                        risiko pembuangan limbah secara sembarangan
+                        dan pengiriman limbah ke negara yang tidak
+                        mampu mengelolanya dapat dikurangi.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama ini mendukung SDG 12, terutama
+                        target 12.4 yang berhubungan dengan pengelolaan
+                        bahan kimia dan seluruh jenis limbah secara
+                        bertanggung jawab. Dengan demikian, limbah
+                        berbahaya dapat dikelola dengan lebih aman
+                        dan tidak membahayakan kesehatan manusia
+                        maupun lingkungan.
+                    </p>
+                </article>
+
+                <!-- INTERNASIONAL -->
+                <article class="cooperation-card" id="internasional">
+                    <div class="cooperation-number">04</div>
+                    <h3>Kerja Sama Internasional</h3>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama internasional merupakan hubungan
+                        kerja sama yang dilakukan oleh negara-negara
+                        di dunia untuk menghadapi permasalahan global.
+                        Kerja sama internasional memiliki cakupan
+                        yang luas dan dapat melibatkan berbagai negara,
+                        organisasi internasional, pemerintah,
+                        perusahaan, serta masyarakat.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama bilateral, regional, dan multilateral
+                        juga merupakan bagian dari kerja sama
+                        internasional. Ketiganya memiliki cakupan
+                        dan jumlah pihak yang berbeda, tetapi sama-sama
+                        bertujuan untuk menyelesaikan permasalahan
+                        yang dihadapi bersama.
+                    </p>
+
+                    <h4>Contoh: Intergovernmental Negotiating Committee on Plastic Pollution (INC)</h4>
+
+                    <p style="text-indent: 30px;">
+                        Salah satu contoh keterlibatan Indonesia dalam
+                        kerja sama internasional adalah keikutsertaan
+                        dalam Intergovernmental Negotiating Committee
+                        on Plastic Pollution atau INC. Pertemuan ini
+                        dikoordinasikan oleh United Nations Environment
+                        Programme (UNEP) untuk membahas pembentukan
+                        instrumen internasional yang mengikat secara
+                        hukum dalam menangani pencemaran plastik.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Pertemuan INC-5 berlangsung pada
+                        25 November hingga 1 Desember 2024 di Busan,
+                        Korea Selatan. Indonesia mengirimkan perwakilan
+                        pemerintah untuk mengikuti negosiasi dan
+                        menyampaikan pandangan nasional mengenai
+                        penanganan pencemaran plastik.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="inter.jpg" alt="Gambar pertemuan internasional tentang pencemaran plastik">
+                        <img src="diskusisampah.jpeg" alt="Gambar diskusi negara-negara mengenai sampah plastik">
+                    </div>
+                    <p class="image-caption">Gambar: Pembahasan internasional mengenai pencemaran plastik.</p>
+
+                    <h4>Peran Indonesia</h4>
+
+                    <p style="text-indent: 30px;">
+                        Indonesia mendorong agar pembahasan perjanjian
+                        global memperhatikan seluruh siklus hidup
+                        plastik, mulai dari desain produk, proses
+                        produksi, distribusi, konsumsi, hingga
+                        pengelolaan sampah. Indonesia juga melakukan
+                        koordinasi antara berbagai kementerian dan
+                        lembaga untuk mempersiapkan posisi negara
+                        dalam perundingan tersebut.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Perundingan INC-5.2 yang berlangsung pada
+                        Agustus 2025 di Jenewa, Swiss, belum menghasilkan
+                        kesepakatan akhir. Meskipun demikian, Indonesia
+                        tetap menyatakan komitmennya untuk melanjutkan
+                        upaya mengatasi pencemaran plastik melalui
+                        kerja sama internasional.
+                    </p>
+
+                    <h4>Manfaat bagi Masyarakat dan Hubungan dengan SDG 12</h4>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama internasional dalam mengatasi
+                        pencemaran plastik dapat memberikan manfaat
+                        bagi masyarakat karena mendorong terciptanya
+                        lingkungan yang lebih bersih dan sehat.
+                        Melalui pertukaran pengetahuan, teknologi,
+                        dan pengalaman antarnegara, Indonesia dapat
+                        mengembangkan sistem pengelolaan sampah
+                        yang lebih baik.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Kerja sama ini mendukung SDG 12 karena
+                        mengajak seluruh pihak untuk menggunakan
+                        sumber daya secara bijak, mengurangi sampah,
+                        serta menerapkan pola konsumsi dan produksi
+                        yang bertanggung jawab. Upaya ini juga
+                        berkaitan dengan SDG 14 karena pencemaran
+                        plastik dapat merusak ekosistem laut.
+                    </p>
+                </article>
+
+            </div>
+
+            <!-- PANCASILA DAN SDGs -->
+            <div class="section-title inner-title" id="pancasila">
+                <p class="subtitle">PANCASILA VALUES</p>
+                <h2>Nilai Pancasila dan <span>SDG 12</span></h2>
+
+                <p style="text-indent: 30px;">
+                    Pancasila dapat menjadi pedoman dalam mendukung
+                    SDG 12 karena nilai-nilainya mengajarkan masyarakat
+                    untuk peduli terhadap sesama, bekerja sama,
+                    bermusyawarah, dan bertanggung jawab dalam
+                    menggunakan sumber daya alam. Sila yang berkaitan
+                    dengan SDG 12 adalah Sila Kedua, Sila Ketiga,
+                    Sila Keempat, dan Sila Kelima.
+                </p>
+
+                <div class="explanation-images">
+                    <img src="paancasila.jpg" alt="Gambar Pancasila">
+                    <img src="penerapa.jpg" alt="Gambar penerapan nilai Pancasila">
+                </div>
+                <p class="image-caption">Gambar: Nilai-nilai Pancasila dalam mendukung pembangunan berkelanjutan.</p>
+            </div>
+
+            <div class="cooperation-container">
+
+                <article class="cooperation-card">
+                    <div class="cooperation-number">02</div>
+                    <h3>Kemanusiaan yang Adil dan Beradab</h3>
+
+                    <p style="text-indent: 30px;">
+                        Sila kedua mengandung nilai kepedulian,
+                        menghargai hak orang lain, dan memperlakukan
+                        setiap manusia secara adil. Nilai ini penting
+                        dalam mendukung SDG 12 karena kegiatan produksi
+                        harus memperhatikan keselamatan pekerja,
+                        kesehatan konsumen, serta dampaknya terhadap
+                        masyarakat.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Contohnya, perusahaan tidak boleh mengabaikan
+                        keselamatan pekerja atau membuang limbah
+                        yang dapat membahayakan kesehatan masyarakat.
+                        Setiap kegiatan produksi harus dilakukan
+                        dengan memperhatikan kesejahteraan manusia
+                        dan tidak merugikan orang lain.
+                    </p>
+
+                    <h4>Hubungan dengan SDG 12</h4>
+                    <p style="text-indent: 30px;">
+                        Nilai kemanusiaan mendorong terciptanya
+                        kegiatan produksi yang lebih bertanggung
+                        jawab. Produk yang dihasilkan seharusnya
+                        aman bagi konsumen, sementara proses
+                        pembuatannya juga harus memperhatikan
+                        hak dan keselamatan para pekerja.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="safety.jpg" alt="Gambar keselamatan pekerja">
+                        <img src="nyaman.jpg" alt="Gambar lingkungan kerja yang aman">
+                    </div>
+                    <p class="image-caption">Gambar: Menghargai hak manusia dan menjaga keselamatan dalam proses produksi.</p>
+                </article>
+
+                <article class="cooperation-card">
+                    <div class="cooperation-number">03</div>
+                    <h3>Persatuan Indonesia</h3>
+
+                    <p style="text-indent: 30px;">
+                        Sila ketiga mengandung nilai persatuan,
+                        gotong royong, dan mengutamakan kepentingan
+                        bersama. Nilai ini penting karena permasalahan
+                        sampah, pencemaran, dan penggunaan sumber
+                        daya alam merupakan tanggung jawab bersama
+                        yang membutuhkan kerja sama berbagai pihak,
+                        termasuk antarnegara.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Dengan semangat persatuan, setiap negara
+                        dapat saling membantu untuk menciptakan
+                        pola konsumsi dan produksi yang lebih
+                        bertanggung jawab. Masyarakat juga dapat
+                        menerapkan gotong royong melalui kegiatan
+                        menjaga kebersihan lingkungan dan mengurangi
+                        sampah bersama-sama.
+                    </p>
+
+                    <h4>Hubungan dengan SDG 12</h4>
+                    <p style="text-indent: 30px;">
+                        Nilai persatuan mendorong setiap orang
+                        untuk tidak hanya memikirkan kepentingan
+                        pribadi, tetapi juga memperhatikan dampak
+                        kebiasaan konsumsi terhadap orang lain
+                        dan lingkungan. Dengan bekerja sama,
+                        permasalahan sampah dapat ditangani
+                        secara lebih baik.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="gotong.jpg" alt="Gambar kegiatan gotong royong">
+                        <img src="bersihin.jpeg" alt="Gambar kerja sama menjaga lingkungan">
+                    </div>
+                    <p class="image-caption">Gambar: Semangat persatuan dan gotong royong dalam menjaga lingkungan.</p>
+                </article>
+
+                <article class="cooperation-card">
+                    <div class="cooperation-number">04</div>
+                    <h3>Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan</h3>
+
+                    <p style="text-indent: 30px;">
+                        Sila keempat mengandung nilai musyawarah,
+                        menghargai pendapat, dan mengambil keputusan
+                        bersama. Nilai ini penting karena penerapan
+                        SDG 12 membutuhkan kebijakan yang
+                        mempertimbangkan kepentingan berbagai pihak,
+                        seperti pemerintah, perusahaan, pekerja,
+                        dan masyarakat.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Melalui musyawarah, keputusan mengenai
+                        pengelolaan limbah dan penggunaan sumber
+                        daya dapat dibuat dengan mempertimbangkan
+                        kepentingan bersama. Setiap pihak juga
+                        memiliki kesempatan untuk menyampaikan
+                        pendapat dan memberikan saran.
+                    </p>
+
+                    <h4>Hubungan dengan SDG 12</h4>
+                    <p style="text-indent: 30px;">
+                        Nilai sila keempat dapat diterapkan ketika
+                        masyarakat berdiskusi untuk menentukan
+                        aturan pengelolaan sampah di lingkungan
+                        sekitar. Pemerintah juga perlu mendengarkan
+                        pendapat masyarakat dan pihak-pihak yang
+                        terdampak sebelum membuat kebijakan
+                        mengenai pengelolaan limbah.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="musyawarah.jpeg" alt="Gambar kegiatan musyawarah">
+                        <img src="masyarakat.jpeg" alt="Gambar diskusi masyarakat">
+                    </div>
+                    <p class="image-caption">Gambar: Musyawarah untuk mengambil keputusan yang memperhatikan kepentingan bersama.</p>
+                </article>
+
+                <article class="cooperation-card">
+                    <div class="cooperation-number">05</div>
+                    <h3>Keadilan Sosial bagi Seluruh Rakyat Indonesia</h3>
+
+                    <p style="text-indent: 30px;">
+                        Sila kelima mengandung nilai keadilan,
+                        keseimbangan, dan pemerataan kesejahteraan.
+                        Nilai ini penting karena setiap orang
+                        berhak mendapatkan produk yang aman dan
+                        berkualitas, serta lingkungan yang bersih
+                        dan sehat.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Selain itu, pemanfaatan sumber daya alam
+                        dan keuntungan dari kegiatan produksi
+                        harus dilakukan secara adil agar tidak
+                        hanya menguntungkan perusahaan, tetapi
+                        juga memberikan manfaat bagi pekerja
+                        dan masyarakat.
+                    </p>
+
+                    <h4>Hubungan dengan SDG 12</h4>
+                    <p style="text-indent: 30px;">
+                        Nilai keadilan dapat diterapkan dengan
+                        memastikan bahwa kegiatan produksi tidak
+                        merugikan masyarakat dan lingkungan.
+                        Setiap orang juga perlu memiliki kesempatan
+                        untuk memperoleh produk yang aman serta
+                        lingkungan yang layak.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="keadilan.jpeg" alt="Gambar keadilan sosial">
+                        <img src="sehat.jpeg" alt="Gambar masyarakat dan lingkungan yang sehat">
+                    </div>
+                    <p class="image-caption">Gambar: Keadilan dalam pemanfaatan sumber daya dan hasil produksi.</p>
+                </article>
+
+            </div>
+
+            <!-- PENERAPAN NILAI PANCASILA DALAM KERJA SAMA -->
+            <div class="highlight-box">
+                <span class="highlight-icon">✧</span>
+                <div>
+                    <h3>Pancasila sebagai Pedoman Kerja Sama Antarnegara</h3>
+
+                    <p style="text-indent: 30px;">
+                        Nilai-nilai Pancasila penting untuk mendukung
+                        SDG 12 karena mengajarkan masyarakat untuk
+                        lebih peduli terhadap sesama, bekerja sama,
+                        dan bertanggung jawab dalam menggunakan
+                        sumber daya alam. Melalui nilai kemanusiaan,
+                        kegiatan produksi dapat dilakukan dengan
+                        tetap memperhatikan keselamatan dan
+                        kesejahteraan manusia.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Dalam kerja sama antarnegara, Indonesia
+                        perlu menghargai perbedaan kondisi ekonomi,
+                        budaya, teknologi, dan sumber daya alam
+                        setiap negara. Indonesia juga perlu terbuka
+                        terhadap pendapat negara lain serta tidak
+                        memaksakan kepentingannya sendiri.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Musyawarah dan kesepakatan menjadi hal
+                        penting karena setiap negara memiliki
+                        kebutuhan dan kepentingan yang berbeda.
+                        Melalui dialog, setiap negara dapat
+                        menyampaikan pendapat dan mencari solusi
+                        yang dapat diterima bersama.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Keadilan dapat diwujudkan dengan membagi
+                        tanggung jawab dan manfaat kerja sama
+                        secara seimbang sesuai dengan kemampuan
+                        serta kondisi masing-masing negara.
+                        Negara yang memiliki teknologi lebih maju
+                        dapat membantu negara yang masih membutuhkan
+                        dukungan melalui pelatihan, pertukaran
+                        pengetahuan, atau bantuan teknologi.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="china.jpeg" alt="Gambar kerja sama antarnegara">
+                        <img src="adil.jpeg" alt="Gambar kerja sama yang adil">
+                    </div>
+                    <p class="image-caption">Gambar: Penerapan nilai Pancasila dalam kerja sama antarnegara.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 4. IPS 2 -->
+        <section class="section" id="ips2">
+            <div class="section-title">
+                <p class="subtitle">LEARNING MODULE</p>
+                <h2>Peran Indonesia dalam <span>SDG 12</span></h2>
+                <p style="text-indent: 30px;">
+                    Indonesia tidak hanya menjadi anggota atau peserta
+                    dalam kerja sama antarnegara, tetapi juga memiliki
+                    peran dalam mendukung pembangunan berkelanjutan.
+                    Melalui berbagai kerja sama, Indonesia ikut
+                    mendorong pengelolaan sampah yang lebih baik,
+                    pengurangan pencemaran, dan penggunaan sumber
+                    daya secara bertanggung jawab.
+                </p>
+            </div>
+
+            <div class="cooperation-container">
+                <article class="cooperation-card">
+                    <h3>Kontribusi Indonesia</h3>
+
+                    <p style="text-indent: 30px;">
+                        Indonesia berkontribusi melalui keikutsertaannya
+                        dalam perundingan internasional mengenai
+                        pencemaran plastik serta menyampaikan usulan
+                        dan pandangan mengenai pengelolaan plastik
+                        yang lebih bertanggung jawab.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Indonesia juga mendorong agar pembahasan
+                        perjanjian global memperhatikan seluruh
+                        siklus hidup plastik, mulai dari desain
+                        produk, proses produksi, distribusi,
+                        konsumsi, hingga pengelolaan sampah.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Selain itu, Indonesia melakukan koordinasi
+                        antara berbagai kementerian dan lembaga
+                        untuk mempersiapkan posisi negara dalam
+                        perundingan tersebut. Indonesia juga terus
+                        mengembangkan kebijakan di dalam negeri
+                        untuk mengurangi sampah plastik dan
+                        meningkatkan pengelolaan limbah.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="mengurangi1.jpg" alt="Gambar peran Indonesia dalam kerja sama lingkungan">
+                        <img src="upaya.png" alt="Gambar upaya Indonesia mengurangi sampah">
+                    </div>
+                    <p class="image-caption">Gambar: Kontribusi Indonesia dalam mendukung pengelolaan sampah yang bertanggung jawab.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. SOLUSI -->
+        <section class="section" id="solusi">
+            <div class="section-title">
+                <p class="subtitle">OUR ACTION PLAN</p>
+                <h2>Solusi <span>SDG 12</span></h2>
+                <p style="text-indent: 30px;">
+                    Penerapan SDG 12 dapat dimulai dari kebiasaan
+                    sederhana dalam kehidupan sehari-hari.
+                    Setiap orang dapat berperan dalam mengurangi
+                    sampah, menggunakan kembali barang, dan
+                    menghindari pemborosan sumber daya.
+                </p>
+            </div>
+
+            <div class="solution-container">
+
+                <article class="solution-card">
+                    <div class="number">01</div>
+                    <h3>Membeli Sesuai Kebutuhan</h3>
+                    <p style="text-indent: 30px;">
+                        Membeli barang sesuai kebutuhan dan tidak
+                        hanya mengikuti tren. Sebelum membeli sesuatu,
+                        kita dapat mempertimbangkan apakah barang
+                        tersebut benar-benar diperlukan agar tidak
+                        terjadi penumpukan barang yang akhirnya
+                        tidak digunakan.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="kebutuhan.webp" alt="Gambar belanja sesuai kebutuhan">
+                        <img src="bijak.jpeg" alt="Gambar memilih barang dengan bijak">
+                    </div>
+                </article>
+
+                <article class="solution-card">
+                    <div class="number">02</div>
+                    <h3>Mengurangi Plastik Sekali Pakai</h3>
+                    <p style="text-indent: 30px;">
+                        Menggunakan tas belanja kain, botol minum
+                        yang dapat digunakan kembali, dan tempat
+                        makan sendiri untuk mengurangi penggunaan
+                        plastik sekali pakai. Kebiasaan ini dapat
+                        membantu mengurangi jumlah sampah yang
+                        dihasilkan setiap hari.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="tas.jpg" alt="Gambar tas belanja kain">
+                        <img src="botol.jpg" alt="Gambar botol minum yang dapat digunakan kembali">
+                    </div>
+                </article>
+
+                <article class="solution-card">
+                    <div class="number">03</div>
+                    <h3>Menggunakan Kembali Barang</h3>
+                    <p style="text-indent: 30px;">
+                        Menggunakan kembali barang yang masih layak
+                        pakai, memperbaiki barang yang rusak, atau
+                        menyumbangkan barang yang sudah tidak
+                        digunakan kepada orang lain. Dengan begitu,
+                        barang tersebut tidak langsung menjadi sampah.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="reusable.jpg" alt="Gambar barang yang digunakan kembali">
+                        <img src="donasi.jpeg" alt="Gambar kegiatan menyumbangkan barang">
+                    </div>
+                </article>
+
+                <article class="solution-card">
+                    <div class="number">04</div>
+                    <h3>Upcycling Pakaian Bekas</h3>
+                    <p style="text-indent: 30px;">
+                        Pakaian yang sudah tidak digunakan tetapi
+                        masih memiliki bahan yang layak dapat diolah
+                        menjadi produk baru, seperti tas atau aksesori.
+                        Dengan cara ini, pakaian yang sebelumnya
+                        hanya disimpan dapat memiliki fungsi baru
+                        dan tidak langsung dibuang menjadi sampah tekstil.
+                    </p>
+
+                    <p style="text-indent: 30px;">
+                        Tindakan ini mendukung SDG 12 karena dapat
+                        memperpanjang masa penggunaan suatu barang,
+                        mengurangi jumlah sampah tekstil, serta
+                        menghemat bahan baku dan sumber daya alam
+                        yang diperlukan untuk membuat produk baru.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="jeans.webp" alt="Gambar pakaian bekas yang diolah kembali">
+                        <img src="upcycle.jpg" alt="Gambar hasil upcycling pakaian menjadi aksesori">
+                    </div>
+                </article>
+
+                <article class="solution-card">
+                    <div class="number">05</div>
+                    <h3>Memilah dan Mendaur Ulang Sampah</h3>
+                    <p style="text-indent: 30px;">
+                        Memilah sampah berdasarkan jenisnya,
+                        seperti sampah organik, plastik, kertas,
+                        dan bahan lain yang dapat didaur ulang.
+                        Dengan pemilahan yang tepat, barang yang
+                        masih memiliki nilai guna dapat diolah
+                        kembali dan tidak langsung dibuang.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="pemilihan.jpeg" alt="Gambar pemilahan sampah">
+                        <img src="proses.webp" alt="Gambar proses daur ulang">
+                    </div>
+                </article>
+
+                <article class="solution-card">
+                    <div class="number">06</div>
+                    <h3>Menghabiskan Makanan</h3>
+                    <p style="text-indent: 30px;">
+                        Mengambil makanan sesuai porsi dan
+                        menghabiskan makanan yang sudah diambil.
+                        Kebiasaan ini dapat mengurangi sampah
+                        makanan serta mencegah pemborosan sumber
+                        daya yang digunakan dalam proses produksi
+                        dan distribusi makanan.
+                    </p>
+
+                    <div class="explanation-images">
+                        <img src="habisin.jpeg" alt="Gambar menghabiskan makanan">
+                        <img src="makanan.jpeg" alt="Gambar mengurangi sampah makanan">
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 6. TENTANG KAMI -->
+        <section class="section about-section" id="tentang">
+            <div class="section-title">
+                <p class="subtitle">WHO ARE WE</p>
+                <h2>Tentang <span>AKU DAN KELOMPOKKU</span></h2>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon">💗</div>
+                <div class="about-text">
+                    <h3>Perkenalkan nama saya....</h3>
+                    <p style="text-indent: 30px;">
+                       Halo! Nama saya Karina Brigitta Sucipto, 
+                       saya merupakan murid SMP Santa Ursula Jakarta kelas 9 
+                       Saya adalah pribadi yang rajin belajar, hobi saya adalh bermain tennis, 
+                       namun saya juga pribadi yang bertanggung jawab, dan selalu 
+                       berusaha memberikan yang terbaik dalam setiap hal yang saya lakukan. 
+                       Saya senang mempelajari hal-hal baru dan ingin terus mengembangkan diri. 
+                       Melalui website ini, saya berharap dapat menambah pengetahuan, berbagi informasi, 
+                       serta ikut berkontribusi dalam meningkatkan kesadaran mengenai pentingnya 
+                       pembangunan berkelanjutan.
+             
+                    </p> 
+
+                </div>
+            </div>
+
+             <div class="about-card">
+                <div class="about-icon">💗</div>
+                <div class="about-text">
+                    <h3>Tujuan Kelompokku </h3>
+             <P style="text-indent: 30px;">
+                      Kami adalah IL Kelompok 1 yang beranggotakan Vita, Karina, Devika, Flori, Joyce, dan Michelle. 
+                      Dalam pembuatan website ini, 
+                      kami memilih topik pembangunan berkelanjutan karena kami menyadari 
+                      bahwa menjaga bumi dan lingkungan merupakan tanggung jawab kita bersama.
+                       Melalui pembelajaran ini, kami juga memahami hubungan antara 
+                       Sustainable Development Goals (SDGs) dengan penerapan nilai-nilai Pancasila di Indonesia, 
+                       serta bagaimana nilai-nilai tersebut dapat diwujudkan dalam kehidupan sehari-hari.
+
+             </P>
+               
+             <P style="text-indent: 30px;">
+                    Kami ingin belajar lebih dalam mengenai berbagai permasalahan yang terjadi di 
+                    sekitar kita, sekaligus memahami bagaimana kita dapat berperan dalam menjadikan bumi 
+                    sebagai tempat yang lebih nyaman, aman, dan baik untuk ditinggali. 
+                    Melalui website ini, kami berharap dapat menyebarkan kesadaran kepada masyarakat 
+                    dan mengajak semua orang untuk melakukan langkah-langkah sederhana yang dapat 
+                    memberikan dampak positif bagi lingkungan serta masa depan kita bersama.
+           
+             </P>
+             
+        </section>
+
+        <!-- 7. DAFTAR PUSTAKA -->
+        <section class="section" id="pustaka">
+            <div class="section-title">
+                <p class="subtitle">REFERENCES</p>
+                <h2>Daftar <span>Pustaka</span></h2>
+            </div>
+
+            <div class="reference-card">
+                <ol>
+                    <li>
+                        United Nations. (2015).
+                        <em>The 17 Goals</em>.
+                        Diakses dari
+                        https://sdgs.un.org/goals
+                    </li>
+
+                    <li>
+                        Kementerian PPN/Bappenas. (2017).
+                        <em>Peta Jalan SDGs Indonesia</em>.
+                        Jakarta: Bappenas.
+                    </li>
+
+                    <li>
+                        United Nations Environment Programme (UNEP).
+                        <em>Intergovernmental Negotiating Committee on Plastic Pollution</em>.
+                        Diakses dari
+                        https://www.unep.org/
+                    </li>
+
+                    <li>
+                        ASEAN.
+                        <em>ASEAN Regional Action Plan for Combating Marine Debris 2021–2025</em>.
+                    </li>
+
+                    <li>
+                        Japan Ministry of the Environment.
+                        <em>Japan-Indonesia Environmental Cooperation</em>.
+                    </li>
+
+                    <li>
+                        Republik Indonesia.
+                        (1993).
+                        <em>Keputusan Presiden Nomor 61 Tahun 1993 tentang Pengesahan Basel Convention</em>.
+                        Diakses dari
+                        https://peraturan.bpk.go.id/Details/62396/keppres-no-61-tahun-1993
+                    </li>
+
+                    <li>
+                        <em>Pancasila untuk Dunia: Penerapan Nilai-Nilai Pancasila dalam Mendukung SDGs melalui Kerja Sama Antarnegara</em>.
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>Once Upon a Sustainable World</h3>
+        <p>Bersama mewujudkan masa depan bumi yang lebih hijau dan berkelanjutan.</p>
+        <div class="copyright">
+            &copy; 2026 Karina 93 18 Once Upon a Sustainable World. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- TOMBOL KEMBALI KE ATAS -->
+    <a href="#beranda" class="back-top" aria-label="Kembali ke atas">↑</a>
+
+    <!-- MODAL PASSWORD SDGs -->
+    <div class="password-modal" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+        <div class="password-box">
+            <h2 id="passwordTitle">✨ A Magical Secret ✨</h2>
+            <p>
+                Masukkan password untuk membuka kartu SDGs
+                dan menemukan penjelasan lengkapnya.
+            </p>
+
+            <form id="passwordForm">
+                <input
+                    type="password"
+                    id="sdgPassword"
+                    placeholder="Masukkan password..."
+                    autocomplete="off"
+                    required
+                >
+
+                <p class="password-error" id="passwordError"></p>
+
+                <div class="password-actions">
+                    <button type="submit" class="password-submit">Buka Kartu</button>
+                    <button type="button" class="password-close" id="closePassword">Tutup</button>
+                </div>
+            </form>
+
+            <span class="password-hint" id="showHint">
+                Petunjuk password SDG 17
+            </span>
+            <p id="hintText" style="display:none; margin-top:8px;">
+                Petunjuk: nama dunia dongeng yang identik dengan istana dan keajaiban, diikuti angka tahun.
+            </p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        /* PASSWORD UNTUK MEMBUKA KARTU SDGs */
+        const sdgPassword = "Disney2026";
+
+        const passwordModal = document.getElementById("passwordModal");
+        const passwordForm = document.getElementById("passwordForm");
+        const passwordInput = document.getElementById("sdgPassword");
+        const passwordError = document.getElementById("passwordError");
+        const closePassword = document.getElementById("closePassword");
+        const showHint = document.getElementById("showHint");
+        const hintText = document.getElementById("hintText");
+
+        let selectedSdgCard = null;
+
+        function openPasswordModal(card) {
+            selectedSdgCard = card;
+            passwordModal.classList.add("show");
+            passwordInput.value = "";
+            passwordError.textContent = "";
+            hintText.style.display = "none";
+            passwordInput.focus();
+        }
+
+        function closePasswordModal() {
+            passwordModal.classList.remove("show");
+            selectedSdgCard = null;
+        }
+
+        document.querySelectorAll(".interactive-sdg").forEach(function(card) {
+            card.addEventListener("click", function() {
+                if (card.classList.contains("unlocked")) {
+                    card.classList.remove("unlocked");
+                    card.setAttribute("aria-expanded", "false");
+                } else {
+                    openPasswordModal(card);
+                }
+            });
+
+            card.addEventListener("keydown", function(event) {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+
+                    if (card.classList.contains("unlocked")) {
+                        card.classList.remove("unlocked");
+                        card.setAttribute("aria-expanded", "false");
+                    } else {
+                        openPasswordModal(card);
+                    }
+                }
+            });
+        });
+
+        passwordForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (passwordInput.value === sdgPassword) {
+                if (selectedSdgCard) {
+                    selectedSdgCard.classList.add("unlocked");
+                    selectedSdgCard.setAttribute("aria-expanded", "true");
+                }
+
+                closePasswordModal();
+            } else {
+                passwordError.textContent = "Password belum tepat. Coba sekali lagi!";
+                passwordInput.value = "";
+                passwordInput.focus();
+            }
+        });
+
+        closePassword.addEventListener("click", closePasswordModal);
+
+        passwordModal.addEventListener("click", function(event) {
+            if (event.target === passwordModal) {
+                closePasswordModal();
+            }
+        });
+
+        showHint.addEventListener("click", function() {
+            hintText.style.display =
+                hintText.style.display === "none" ? "block" : "none";
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closePasswordModal();
+            }
+        });
+
+        /* ANIMASI SNOWFLAKE */
+        const snowContainer = document.getElementById("snowflakes");
+        const snowSymbols = ["❄", "❅", "❆", "✧"];
+
+        function createSnowflake() {
+            if (!snowContainer) return;
+
+            const snowflake = document.createElement("span");
+
+            snowflake.className = "snowflake";
+
+            snowflake.textContent =
+                snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+
+            snowflake.style.left = Math.random() * 100 + "vw";
+
+            snowflake.style.fontSize =
+                (10 + Math.random() * 13) + "px";
+
+            snowflake.style.animationDuration =
+                (7 + Math.random() * 8) + "s";
+
+            snowContainer.appendChild(snowflake);
+
+            setTimeout(function() {
+                snowflake.remove();
+            }, 16000);
+        }
+
+        setInterval(createSnowflake, 450);
+    </script>
+
+    
+
+</body>
+</html>

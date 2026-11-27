@@ -1,0 +1,1360 @@
+/* =========================================
+1. DASAR WEBSITE
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --aqua: #bceee9;
+    --mint: #8edbd0;
+    --mint-dark: #4b9e96;
+
+    --pink: #f7dce7;
+    --pink-light: #fff5f7;
+    --coral: #ef948b;
+
+    --lavender: #ded2f2;
+    --purple: #80669e;
+
+    --cream: #fffaf0;
+    --white: #ffffff;
+
+    --text: #594e5a;
+    --muted: #746a76;
+
+    --shadow: 0 8px 25px rgba(100, 75, 100, 0.12);
+    --soft-shadow: 0 5px 18px rgba(100, 75, 100, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-padding-top: 110px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+
+    background-color: var(--cream);
+    background-image: url("disney-bg.png");
+    background-repeat: repeat;
+    background-size: 850px auto;
+    background-position: center top;
+    background-attachment: fixed;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+[id] {
+    scroll-margin-top: 110px;
+}
+
+
+/* =========================================
+2. ANIMASI WEBSITE
+========================================= */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes floatSide {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate(8px, -10px) rotate(5deg);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.8) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(20deg);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes softGlow {
+    0%, 100% {
+        box-shadow: 0 8px 25px rgba(128, 102, 158, 0.10);
+    }
+    50% {
+        box-shadow: 0 10px 30px rgba(190, 150, 190, 0.22);
+    }
+}
+
+@keyframes sdgAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+3. BANNER
+========================================= */
+
+.banner {
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        #e8ddf6,
+        #f7dce8,
+        #e3eafa
+    );
+    border-bottom: 3px solid var(--lavender);
+}
+
+.banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+/* =========================================
+4. NAVBAR & KHUSUS UKURAN TOMBOL MENU NAVBAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 250, 240, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--lavender);
+}
+
+.nav-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 0;
+    padding: 10px 0;
+}
+
+.nav-menu > li {
+    position: relative;
+}
+
+.nav-link {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* KHUSUS TOMBOL MENU NAVBAR */
+.nav-menu img.menu-img {
+    height: 200px !important;
+    width: auto !important;
+    max-width: none !important;
+    display: block !important;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.nav-menu img.menu-img:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+5. DROPDOWN MENU & KOTAK TOSKA BERANDA
+========================================= */
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    min-width: 230px;
+    padding: 12px;
+    list-style: none;
+    background: #fffafd;
+    border: 2px solid #e5d5ef;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    z-index: 1001;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    display: block;
+    animation: fadeUp 0.25s ease both;
+}
+
+.dropdown-menu li {
+    width: 100%;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 11px 14px;
+    color: #70558f;
+    font-size: 12px;
+    border-radius: 11px;
+    transition: 0.25s ease;
+}
+
+.dropdown-menu a:hover {
+    background: #f7e5f0;
+    color: #b879a2;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Kotak Dropdown Toska Khusus Beranda */
+.home-dropdown .dropdown-menu {
+    background-color: #20C4A8 !important;
+    padding: 15px !important;
+    border-radius: 16px !important;
+    min-width: 230px !important;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border: none !important;
+}
+
+.home-dropdown:hover .dropdown-menu {
+    display: flex !important;
+}
+
+.home-dropdown .dropdown-menu li {
+    width: 100%;
+}
+
+.home-dropdown .dropdown-menu li a {
+    padding: 0 !important;
+    background: transparent !important;
+    display: block !important;
+}
+
+.home-dropdown .dropdown-menu .dropdown-item-img {
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    display: block !important;
+    border-radius: 10px;
+    transition: transform 0.2s ease;
+}
+
+.home-dropdown .dropdown-menu .dropdown-item-img:hover {
+    transform: scale(1.03);
+}
+
+
+/* =========================================
+7. BERANDA
+========================================= */
+
+.home {
+    max-width: 1150px;
+    margin: 65px auto;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    position: relative;
+    animation: fadeUp 0.9s ease both;
+}
+
+/* FOTO BERANDA: TERSUSUN ATAS DAN BAWAH */
+.home-photo {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    flex: 1.1;
+    min-width: 0;
+    width: 100%;
+    animation: float 5s ease-in-out infinite;
+}
+
+.home-photo img {
+    display: block;
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border: 8px solid #ffffff;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.home-photo img:hover {
+    transform: scale(1.02);
+}
+
+.home-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+    background: #ffffff;
+    border: 2px solid var(--pink);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.small-title {
+    display: inline-block;
+    padding: 7px 15px;
+    margin-bottom: 15px;
+    background: #e4f8f3;
+    color: var(--mint-dark);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.home-heading {
+    font-family: 'Baloo 2', cursive;
+    font-size: 38px;
+    line-height: 1.2;
+    color: var(--purple);
+    margin-bottom: 15px;
+}
+
+.heading-label {
+    display: block;
+    font-size: 17px;
+    color: var(--coral);
+    font-weight: 700;
+}
+
+.heading-highlight {
+    display: block;
+    color: var(--mint-dark);
+}
+
+.home-description {
+    margin-top: 15px;
+}
+
+.explore-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 22px;
+    background: linear-gradient(120deg, #d9f2ec, #f7dce7);
+    color: #80669e;
+    border: 2px solid #e8d6ed;
+    border-radius: 25px;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.explore-button:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.home-decoration {
+    position: absolute;
+    pointer-events: none;
+    color: #c5afd9;
+}
+
+.home-star {
+    top: 12%;
+    left: 5%;
+    font-size: 25px;
+    opacity: 0.55;
+}
+
+.home-crown {
+    bottom: 12%;
+    right: 7%;
+    font-size: 30px;
+    opacity: 0.5;
+}
+
+
+/* =========================================
+8. JUDUL SECTION
+========================================= */
+
+.section {
+    max-width: 1200px;
+    margin: 75px auto;
+    padding: 0 30px;
+    position: relative;
+    animation: fadeUp 0.8s ease both;
+}
+
+.section-title {
+    position: relative;
+    text-align: center;
+    margin-bottom: 35px;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid #eee0f2;
+    border-radius: 24px;
+    box-shadow: var(--soft-shadow);
+}
+
+.section-title h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 32px;
+    color: var(--purple);
+    margin-bottom: 8px;
+}
+
+.section-title h2 span {
+    color: var(--mint-dark);
+}
+
+.subtitle {
+    color: #b87991;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.inner-title {
+    margin-top: 55px;
+}
+
+
+/* =========================================
+9. SDGS OVERVIEW
+========================================= */
+
+.sdgs-overview {
+    padding: 45px 30px;
+    background: #f0faf6;
+    border: 2px solid #bce5dc;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.sdgs-overview::before {
+    content: "✧  ♡  ✦";
+    position: absolute;
+    top: 15px;
+    left: 25px;
+    color: #bda8d9;
+    font-size: 24px;
+    letter-spacing: 8px;
+    animation: sparkle 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.sdgs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    position: relative;
+    z-index: 1;
+}
+
+.sdgs-card {
+    min-width: 0;
+    padding: 25px;
+    background: #ffffff;
+    border: 2px solid #e5d8ef;
+    border-radius: 20px;
+    box-shadow: var(--soft-shadow);
+    transition: 0.35s ease;
+    animation: fadeUp 0.8s ease both;
+}
+
+.sdgs-card:nth-child(3n + 1) { animation-delay: 0.1s; }
+.sdgs-card:nth-child(3n + 2) { animation-delay: 0.2s; }
+.sdgs-card:nth-child(3n) { animation-delay: 0.3s; }
+
+.sdgs-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    border-color: var(--mint);
+    box-shadow: 0 13px 25px rgba(100, 150, 140, 0.15);
+}
+
+.sdgs-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 12px;
+    background: var(--pink);
+    color: var(--purple);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.sdgs-card h3 {
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+10. KERJA SAMA ANTARNEGARA
+========================================= */
+
+.cooperation-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.cooperation-card {
+    min-width: 0;
+    padding: 30px;
+    background: #ffffff;
+    border: 2px solid var(--pink);
+    border-radius: 22px;
+    box-shadow: var(--soft-shadow);
+    transition: 0.35s ease;
+}
+
+.cooperation-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--mint);
+    box-shadow: var(--shadow);
+}
+
+.cooperation-number {
+    display: inline-block;
+    padding: 7px 15px;
+    margin-bottom: 12px;
+    background: #e4f8f3;
+    color: var(--mint-dark);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cooperation-card h3 {
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+11. BAGIAN PASTEL
+========================================= */
+
+.pastel-section {
+    padding: 45px 30px;
+    background: linear-gradient(135deg, #fff0f5, #f8effa, #f0f4fc);
+    border: 2px solid #f0dce9;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.pastel-section::after {
+    content: "✦";
+    position: absolute;
+    right: 35px;
+    top: 20px;
+    font-size: 35px;
+    color: #d2b7e4;
+    animation: sparkle 3.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+
+/* =========================================
+12. IPS 1 DAN PBB
+========================================= */
+
+.pbb-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    align-items: center;
+    gap: 35px;
+    width: 100%;
+    padding: 25px;
+    background: #ffffff;
+    border: 2px solid var(--lavender);
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 1;
+}
+
+.pbb-photo {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pbb-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 18px;
+    transition: 0.4s ease;
+}
+
+.pbb-photo img:hover {
+    transform: scale(1.025);
+}
+
+.pbb-text {
+    min-width: 0;
+    width: 100%;
+}
+
+.pbb-text h3 {
+    color: var(--purple);
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+13. PROGRAM TENTANG KAMI
+========================================= */
+
+.program-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.program-card {
+    min-width: 0;
+    padding: 25px;
+    background: #ffffff;
+    border: 2px solid var(--aqua);
+    border-radius: 20px;
+    box-shadow: var(--soft-shadow);
+    transition: 0.35s ease;
+}
+
+.program-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--pink);
+    box-shadow: var(--shadow);
+}
+
+.program-number {
+    display: inline-block;
+    padding: 6px 14px;
+    margin-bottom: 12px;
+    background: var(--lavender);
+    color: var(--purple);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.program-card h3 {
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+14. HIGHLIGHT / ANALISIS SDGS
+========================================= */
+
+.highlight-box {
+    margin-top: 30px;
+    padding: 30px;
+    background: linear-gradient(120deg, #eee5fa, #f9eaf3);
+    border: 2px solid var(--lavender);
+    border-radius: 22px;
+    text-align: center;
+    animation: softGlow 5s ease-in-out infinite;
+}
+
+.highlight-icon {
+    display: inline-block;
+    font-size: 35px;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.highlight-box h3 {
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+15. SOLUSI
+========================================= */
+
+.solution-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.solution-card {
+    min-width: 0;
+    padding: 28px;
+    background: #ffffff;
+    border: 2px solid var(--pink);
+    border-radius: 20px;
+    box-shadow: var(--soft-shadow);
+    transition: 0.35s ease;
+}
+
+.solution-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--mint);
+    box-shadow: var(--shadow);
+}
+
+.number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 15px;
+    background: var(--lavender);
+    color: var(--purple);
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.solution-card h3 {
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+16. TENTANG KAMI
+========================================= */
+
+.about-section {
+    padding-top: 45px;
+    padding-bottom: 45px;
+}
+
+.about-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 35px;
+    background: #ffffff;
+    border: 2px solid var(--pink);
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    transition: 0.35s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+}
+
+.about-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 85px;
+    height: 85px;
+    background: var(--lavender);
+    border-radius: 50%;
+    font-size: 35px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.about-text h3 {
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+17. DAFTAR PUSTAKA
+========================================= */
+
+.reference-card {
+    padding: 30px 40px;
+    background: #ffffff;
+    border: 2px solid var(--lavender);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.reference-card ol {
+    padding-left: 22px;
+}
+
+.reference-card li {
+    padding: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.reference-card a {
+    color: var(--mint-dark);
+    text-decoration: underline;
+    transition: 0.2s ease;
+}
+
+.reference-card a:hover {
+    color: var(--coral);
+}
+
+.source-note {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f8f1fa;
+    border: 1px solid #e5d5ef;
+    border-radius: 14px;
+    color: #78677f;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+18. UKURAN DAN KEJELASAN TULISAN
+========================================= */
+
+.home-description p,
+.section-title p,
+.sdgs-card p,
+.cooperation-card p,
+.pbb-text p,
+.program-card p,
+.highlight-box p,
+.solution-card p,
+.about-text p,
+.reference-card li {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #716674;
+    font-weight: 400;
+}
+
+.sdgs-card h3,
+.cooperation-card h3,
+.program-card h3,
+.solution-card h3,
+.pbb-text h3,
+.about-text h3,
+.highlight-box h3 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.cooperation-card h4,
+.solution-card h4,
+.pbb-text h4,
+.highlight-box h4 {
+    color: #9676a8;
+    font-size: 15px;
+    margin-top: 16px;
+    margin-bottom: 7px;
+}
+
+
+/* =========================================
+19. MICKEY MOUSE DISNEY BORDER
+========================================= */
+
+.pbb-content,
+.home-content,
+.about-card,
+.reference-card {
+    border: 14px solid transparent !important;
+
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        url("bg disney .jpg") border-box;
+
+    background-repeat: no-repeat, repeat;
+    background-size: auto, 180px 180px;
+
+    border-radius: 28px;
+    overflow: visible;
+}
+
+/* KHUSUS HIGHLIGHT BOX */
+
+.highlight-box {
+    border: 14px solid transparent !important;
+
+    background:
+        linear-gradient(120deg, #eee5fa, #f9eaf3) padding-box,
+        url("bg disney .jpg") border-box;
+
+    background-repeat: no-repeat, repeat;
+    background-size: auto, 180px 180px;
+
+    border-radius: 28px;
+    overflow: visible;
+}
+
+/* HOME CONTENT */
+
+.home-content {
+    border-radius: 28px;
+}
+
+/* PBB */
+
+.pbb-content {
+    border-radius: 28px;
+}
+
+/* ABOUT */
+
+.about-card {
+    border-radius: 28px;
+}
+
+/* REFERENCES */
+
+.reference-card {
+    border-radius: 28px;
+}
+
+/* =========================================
+20. DEKORASI TAMBAHAN
+========================================= */
+
+.home::before {
+    content: "✧";
+    position: absolute;
+    top: -30px;
+    left: 3%;
+    font-size: 32px;
+    color: #c5afd9;
+    opacity: 0.85;
+    animation: sparkle 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.home::after {
+    content: "♡";
+    position: absolute;
+    bottom: -30px;
+    right: 3%;
+    font-size: 30px;
+    color: #dfaebe;
+    opacity: 0.85;
+    animation: floatSide 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+
+/* =========================================
+21. INTERACTIVE SDGs
+========================================= */
+
+.sdgs-card.interactive-sdg {
+    width: 100%;
+    min-height: 310px;
+    padding: 25px;
+    border: 2px solid #ead8f0;
+    border-radius: 28px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(126, 100, 150, 0.08);
+    transition: all 0.35s ease;
+}
+
+.sdgs-card.interactive-sdg:hover {
+    transform: translateY(-7px);
+    border-color: #c9a8dc;
+    box-shadow: 0 14px 30px rgba(126, 100, 150, 0.15);
+}
+
+.sdgs-image {
+    display: block;
+    width: 175px;
+    height: 175px;
+    object-fit: contain;
+    border-radius: 12px;
+    transition: all 0.35s ease;
+}
+
+.sdgs-info {
+    display: none;
+    width: 100%;
+    animation: sdgAppear 0.35s ease;
+}
+
+.interactive-sdg.active .sdgs-info {
+    display: block;
+}
+
+.interactive-sdg.active .sdgs-image {
+    width: 115px;
+    height: 115px;
+}
+
+.interactive-sdg.active .sdgs-info p {
+    display: block;
+}
+
+
+/* =========================================
+22. SDG 12 & 13
+========================================= */
+
+#sdgs-pilihanku .sdgs-grid {
+    display: grid !important;
+    width: 100% !important;
+    max-width: none !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 35px;
+    margin: 35px 0;
+    box-sizing: border-box;
+}
+
+#sdgs-pilihanku .sdgs-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    min-height: 700px;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+#sdgs-pilihanku .sdgs-card h3 {
+    font-size: 27px;
+    line-height: 1.4;
+}
+
+
+/* =========================================
+23. FOOTER
+========================================= */
+
+.footer {
+    margin-top: 75px;
+    padding: 45px 25px 25px;
+    background: linear-gradient(120deg, #e6dcf3, #f6e0eb, #e5eafa);
+    border-top: 3px solid var(--pink);
+    text-align: center;
+}
+
+.footer h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 25px;
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+.footer p {
+    font-size: 13px;
+    color: #665b6b;
+}
+
+.copyright {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(128, 102, 158, 0.25);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+24. TOMBOL KEMBALI KE ATAS & SNOWFLAKE
+========================================= */
+
+.back-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--coral);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    font-size: 20px;
+    box-shadow: var(--shadow);
+    z-index: 999;
+    transition: 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+.back-top:hover {
+    background: var(--purple);
+    transform: translateY(-6px);
+}
+
+#snowflakes {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: #ffffff;
+    text-shadow: 0 0 5px #c9b9e8, 0 0 10px #ffffff;
+    animation: snowfall linear forwards;
+    user-select: none;
+    pointer-events: none;
+}
+
+@keyframes snowfall {
+    0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+
+/* =========================================
+25. RESPONSIVE MEDIA QUERIES
+========================================= */
+
+@media (max-width: 950px) {
+    .home {
+        gap: 25px;
+    }
+
+    .home-heading {
+        font-size: 31px;
+    }
+
+    /* Foto tetap atas-bawah dan lebih besar di tablet */
+    .home-photo img {
+        height: 350px;
+    }
+
+    .sdgs-grid,
+    .program-container,
+    .solution-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pbb-content {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        background-attachment: scroll;
+        background-size: 500px auto;
+    }
+
+    .home {
+        flex-direction: column;
+        margin: 35px auto;
+        padding: 0 20px;
+        gap: 25px;
+    }
+
+    .home-photo,
+    .home-content {
+        width: 100%;
+    }
+
+    /* Foto lebih besar di HP */
+    .home-photo img {
+        height: 300px;
+    }
+
+    .home-heading {
+        font-size: 30px;
+    }
+
+    .sdgs-grid,
+    .cooperation-container,
+    .program-container,
+    .solution-container {
+        grid-template-columns: 1fr;
+    }
+
+    .pbb-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 18px;
+    }
+
+    .about-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+}
+
+/* =========================================
+SNOWFLAKE ANIMATION
+========================================= */
+
+#snowflakes {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: #ffffff;
+    text-shadow:
+        0 0 5px #c9b9e8,
+        0 0 10px #ffffff;
+    animation: snowfall linear forwards;
+    user-select: none;
+    pointer-events: none;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MEMPERLEBAR BAGIAN KONTRIBUSI INDONESIA */
+#ips2 .cooperation-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+    gap: 25px;
+    box-sizing: border-box;
+}
+
+#ips2 .cooperation-card {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+/* MEMASTIKAN TEKS MENGGUNAKAN SELURUH LEBAR KARTU */
+#ips2 .cooperation-card p {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+/* Membuat gambar tersusun atas-bawah */
+.explanation-images {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.explanation-images img {
+    width: 80%;
+    max-width: 450px;
+    height: auto;
+    object-fit: contain;
+}
+/* PENJELASAN SDG: hidden until password is correct */
+.interactive-sdg .sdgs-info {
+    display: none !important;
+}
+
+.interactive-sdg.unlocked .sdgs-info {
+    display: block !important;
+}
+
+.interactive-sdg.unlocked {
+    cursor: pointer;
+}
+
+/* PENJELASAN SDG */
+.interactive-sdg .sdgs-info {
+    display: none;
+}
+
+.interactive-sdg.unlocked .sdgs-info {
+    display: block;
+}
